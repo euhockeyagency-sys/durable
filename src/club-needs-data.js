@@ -2,7 +2,7 @@
 //
 // Add a request ONLY after the club has confirmed it to EHA. Never add demo,
 // example or old requests from past conversations. The workflow (add, weekly
-// check, close) is described in docs/club-needs-process.md; run
+// check, close) is described in docs/runbooks/club-needs-process.md; run
 // `node scripts/check-club-needs.js` for the weekly review.
 //
 // Public fields (rendered on the page):

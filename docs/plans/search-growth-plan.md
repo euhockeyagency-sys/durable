@@ -7,7 +7,7 @@ Status of each item is kept in `PROJECT_STATUS.md`; this file is the map and the
 - **Country guide** (`/guides/hockey-in-<country>`): compares the levels inside one market, explains the passport, visa and work route once for the country, and shows the rule tables of its leagues from `src/league-profiles.js` (`<!-- LEAGUE_RULES:<id> -->`).
 - **League page** (`/leagues/<country>-<league>`): answers one concrete question first (limit, deadline, how to get in), then rules with season and source, windows, pay, steps and the embedded calculator.
 
-The full country → league → page map with decisions is in `docs/league-pages-audit.md`.
+The full country → league → page map with decisions is in `docs/audits/league-pages-audit.md`.
 
 ## 2. Germany (done in this pass)
 
