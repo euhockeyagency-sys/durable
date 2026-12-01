@@ -18,7 +18,7 @@ Pages: France Division 1, Sweden Hockeyettan, Alps Hockey League, Poland TAURON 
 
 ## EIHL teams (used on /leagues/uk-eihl and /ru/ligi/velikobritaniya-eihl)
 
-- Official league article 5433 (https://www.eliteleague.co.uk/article/5433-opening-weekend-revealed-for-2026-27), opening-weekend fixtures: Belfast Giants, Cardiff Devils, Coventry Blaze, Dundee Stars, Fife Flyers, Glasgow Clan, Guildford Flames, Manchester Storm, Nottingham Panthers, Sheffield Steelers. See also docs/eihl-factcheck.md.
+- Official league article 5433 (https://www.eliteleague.co.uk/article/5433-opening-weekend-revealed-for-2026-27), opening-weekend fixtures: Belfast Giants, Cardiff Devils, Coventry Blaze, Dundee Stars, Fife Flyers, Glasgow Clan, Guildford Flames, Manchester Storm, Nottingham Panthers, Sheffield Steelers. See also docs/factcheck/eihl-factcheck.md.
 
 ## Still to check
 

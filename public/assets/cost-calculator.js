@@ -6,7 +6,7 @@
    module.exports when required() from tests.
 
    The only built-in prices are the published tuition figures recorded in
-   docs/north-america-hockey-academies-factcheck.md (checked 10 Aug 2026).
+   docs/factcheck/north-america-hockey-academies-factcheck.md (checked 10 Aug 2026).
    There is NO European price data here on purpose: nothing in the fact-checks
    supports one. For any European offer the parent types in the figures from the
    written offer. The calculator adds up named, dated figures per offer; it

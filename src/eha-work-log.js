@@ -378,7 +378,7 @@ module.exports = {
     "src/app.js",
     "test/cleanup-retention.test.js",
     "test/app.test.js",
-    "docs/retention-runbook.md"
+    "docs/runbooks/retention-runbook.md"
   ],
   "urls": [
     "/admin"
@@ -388,15 +388,15 @@ module.exports = {
     "В админке: очередь необработанных, возраст, сортировка старых первыми, счётчик удержанных после срока хранения."
   ],
   "evidence": [
-    "Сайт с очередью new в админке опубликован 19.11 (deploy e5fafce/последующий). Защита при очистке живёт в Edge Function cleanup-applications, которую GitHub Actions не деплоит; доступа к Supabase production у сессии нет — функция НЕ задеплоена, cron работает по старой логике до деплоя по docs/retention-runbook.md.",
+    "Сайт с очередью new в админке опубликован 19.11 (deploy e5fafce/последующий). Защита при очистке живёт в Edge Function cleanup-applications, которую GitHub Actions не деплоит; доступа к Supabase production у сессии нет — функция НЕ задеплоена, cron работает по старой логике до деплоя по docs/runbooks/retention-runbook.md.",
     "test/cleanup-retention.test.js: граница срока, все статусы, файлы, dry-run, повторный запуск, удаление после отклонения владельцем.",
     "npm test 275/275 на ветке fix/audit-2026-11-19."
   ],
   "limits": [
     "Не опубликовано: Edge Function и сайт не задеплоены. Состояние pg_cron и базы production не проверено (нет доступа коннектора).",
-    "Формулировку политики приватности о 12 месяцах должен решить владелец (docs/retention-runbook.md)."
+    "Формулировку политики приватности о 12 месяцах должен решить владелец (docs/runbooks/retention-runbook.md)."
   ],
-  "next_step": "Деплой функции и сайта по docs/retention-runbook.md после разрешения владельца, затем dry-run на production."
+  "next_step": "Деплой функции и сайта по docs/runbooks/retention-runbook.md после разрешения владельца, затем dry-run на production."
 },
 {
   "id": "AUDIT-P0-PDF-TOKEN-20261119",
@@ -406,7 +406,7 @@ module.exports = {
     "src/intake/routes.js",
     "public/assets/intake-form.js",
     "test/intake.test.js",
-    "docs/owner-token-runbook.md"
+    "docs/runbooks/owner-token-runbook.md"
   ],
   "urls": [
     "/api/applications/:ref/pdf"
@@ -415,11 +415,11 @@ module.exports = {
     "PDF владельца выдаётся только через POST с токеном в теле, no-store и no-referrer. Старый GET с ?token отвечает 410 и не читает query."
   ],
   "evidence": [
-    "Production 19.11: GET /api/applications/<синтетический ref>/pdf?token=… → 410, токен в ответе не возвращается. Остаётся: оценка логов и ротация (docs/owner-token-runbook.md).",
+    "Production 19.11: GET /api/applications/<синтетический ref>/pdf?token=… → 410, токен в ответе не возвращается. Остаётся: оценка логов и ротация (docs/runbooks/owner-token-runbook.md).",
     "test/intake.test.js: неверный токен/ref → 404, токен в query на POST не принимается, GET → 410, токен не попадает в URL и логи сервера."
   ],
   "limits": [
-    "Не опубликовано. Оценка старых логов Caddy/journald и ротация токенов — только процедура (docs/owner-token-runbook.md), выполняется владельцем."
+    "Не опубликовано. Оценка старых логов Caddy/journald и ротация токенов — только процедура (docs/runbooks/owner-token-runbook.md), выполняется владельцем."
   ],
   "next_step": "После деплоя: подсчёт запросов с token= в логах и обнуление owner_token_hash для затронутых заявок по runbook."
 },
@@ -437,7 +437,7 @@ module.exports = {
     "public/en/application-success.html",
     "public/ru/application-success.html",
     "test/webvisor-masking.test.js",
-    "docs/webvisor-check.md"
+    "docs/runbooks/webvisor-check.md"
   ],
   "urls": [
     "/contact",
@@ -457,7 +457,7 @@ module.exports = {
   "limits": [
     "После согласия запись Вебвизора в браузере не наблюдалась за 20 с — проверка неокончательная без доступа к счётчику. Не опубликовано."
   ],
-  "next_step": "После деплоя владелец проверяет записи Вебвизора в Метрике по docs/webvisor-check.md."
+  "next_step": "После деплоя владелец проверяет записи Вебвизора в Метрике по docs/runbooks/webvisor-check.md."
 },
 {
   "id": "AUDIT-P1-ATTRIBUTION-20261119",
@@ -476,7 +476,7 @@ module.exports = {
     "scripts/normalize-cta-links.js",
     "scripts/attribution-history-dry-run.js",
     "test/attribution.test.js",
-    "docs/attribution-runbook.md",
+    "docs/runbooks/attribution-runbook.md",
     "226 EN/RU страниц с CTA /contact"
   ],
   "urls": [
@@ -498,7 +498,7 @@ module.exports = {
     "scripts/normalize-cta-links.js --check: 0 изменений."
   ],
   "limits": [
-    "Не опубликовано. Dry-run истории CRM на production не запускался (нет доступа к базе); применение — только с разрешения владельца (docs/attribution-runbook.md).",
+    "Не опубликовано. Dry-run истории CRM на production не запускался (нет доступа к базе); применение — только с разрешения владельца (docs/runbooks/attribution-runbook.md).",
     "События GA пока получают intent из URL как есть; старые ссылки из кэша дадут старое значение в GA, CRM нормализует."
   ],
   "next_step": "После деплоя: dry-run истории CRM, решение владельца о применении."
@@ -512,7 +512,7 @@ module.exports = {
     "public/assets/intake-form.js",
     "src/app.js",
     "test/analytics-events.test.js",
-    "docs/analytics-events.md"
+    "docs/runbooks/analytics-events.md"
   ],
   "urls": [
     "/application-success",
@@ -544,7 +544,7 @@ module.exports = {
     "public/en/guides/hockey-player-salaries-in-europe.html",
     "public/ru/guides/zarplaty-hokkeistov-v-evrope.html",
     "test/salary-pages.test.js",
-    "docs/hockey-salaries-factcheck.md"
+    "docs/factcheck/hockey-salaries-factcheck.md"
   ],
   "urls": [
     "/guides/hockey-player-salaries-in-europe",
@@ -633,7 +633,7 @@ module.exports = {
     "public/en/guides/hockey-academies-in-north-america.html",
     "public/ru/guides/hokkejnye-akademii-severnoj-ameriki.html",
     "test/academies-guide.test.js",
-    "docs/north-america-hockey-academies-factcheck.md"
+    "docs/factcheck/north-america-hockey-academies-factcheck.md"
   ],
   "urls": [
     "/guides/hockey-academies-in-north-america",
@@ -647,7 +647,7 @@ module.exports = {
   "evidence": [
     "Production 19.11: одна таблица цен, раздела-дубля нет, NTDP не называется бесплатной.",
     "test/academies-guide.test.js (3 теста).",
-    "WebFetch s-sm.org/admissions/affording-ssm и usahockeyntdp.com/faq 19.11.2026; запись в docs/north-america-hockey-academies-factcheck.md."
+    "WebFetch s-sm.org/admissions/affording-ssm и usahockeyntdp.com/faq 19.11.2026; запись в docs/factcheck/north-america-hockey-academies-factcheck.md."
   ],
   "limits": [
     "Не опубликовано. Остальные цены таблицы повторно не проверялись (сохраняют свои даты)."
@@ -720,7 +720,7 @@ module.exports = {
   "files": [
     "public/styles.css",
     "test/app.test.js",
-    "docs/performance-lcp-fonts.md"
+    "docs/audits/performance-lcp-fonts.md"
   ],
   "urls": [
     "/",
@@ -780,7 +780,7 @@ module.exports = {
     "public/en/leagues/switzerland-national-league.html",
     "public/ru/ligi/shvejcariya-national-league.html",
     "test/deadlines.test.js",
-    "docs/data-duplication.md"
+    "docs/audits/data-duplication.md"
   ],
   "urls": [
     "/leagues/switzerland-national-league",
@@ -798,7 +798,7 @@ module.exports = {
     "Отрисовка EN/RU страниц лиги и календаря: токенов не осталось, даты корректны."
   ],
   "limits": [
-    "Не опубликовано. Таблица /open-hockey-leagues-for-imports и сроки PHL/DEL2 — следующие кандидаты (docs/data-duplication.md), не менялись."
+    "Не опубликовано. Таблица /open-hockey-leagues-for-imports и сроки PHL/DEL2 — следующие кандидаты (docs/audits/data-duplication.md), не менялись."
   ],
   "next_step": "После проверки этой связки на production — перевести сроки PHL и DEL2 и таблицу открытых лиг на общий источник."
 },
@@ -847,7 +847,7 @@ module.exports = {
     "58 EN/RU страниц (переключатель языка)",
     "test/transfer-calendar.test.js",
     "test/blog-week1.test.js",
-    "docs/seo-geo-2026-11-19.md",
+    "docs/audits/seo-geo-2026-11-19.md",
     "PROJECT_STATUS.md"
   ],
   "urls": [
@@ -906,7 +906,7 @@ module.exports = {
     "Записи AUDIT-…-20261119 со статусом published_verified содержат в limits устаревшую фразу «Не опубликовано» — история не переписывается, актуальное состояние в этой записи.",
     "Логи Caddy/journald и записи Вебвизора в интерфейсе Метрики не проверялись (нет доступа к серверу и счётчику)."
   ],
-  "next_step": "Владелец: шаги docs/owner-token-runbook.md и docs/webvisor-check.md."
+  "next_step": "Владелец: шаги docs/runbooks/owner-token-runbook.md и docs/runbooks/webvisor-check.md."
 },
 {
   "id": "AUDIT-RECHECK-LASTMOD-20261120",
@@ -987,7 +987,7 @@ module.exports = {
   "date": "2026-11-20",
   "files": [
     "supabase/functions/cleanup-applications/cleanup.mjs",
-    "docs/retention-runbook.md"
+    "docs/runbooks/retention-runbook.md"
   ],
   "urls": [
     "/admin"
@@ -1001,7 +1001,7 @@ module.exports = {
   "limits": [
     "Деплой Edge Function, резервная копия и dry-run — только с разрешения владельца и с доступом к проекту lvcrutflxscynaewkcno. Ближайшая дата риска при старой функции — прогон 24.07.2027 03:17 UTC."
   ],
-  "next_step": "Владелец: подключить коннектор к проекту сайта или выполнить docs/retention-runbook.md (бэкап → проверка восстановления → deploy → dry-run)."
+  "next_step": "Владелец: подключить коннектор к проекту сайта или выполнить docs/runbooks/retention-runbook.md (бэкап → проверка восстановления → deploy → dry-run)."
 }
 ,
 {
@@ -1059,7 +1059,7 @@ module.exports = {
     "public/ru/guides/hokkej-v-{polshe,chexii,slovakii,germanii,avstrii,finlyandii,shvecii}.html",
     "public/en/guides/hockey-in-{poland,czechia,slovakia,germany,austria,finland,sweden}.html",
     "public/styles.css",
-    "docs/country-pages-factcheck.md"
+    "docs/factcheck/country-pages-factcheck.md"
   ],
   "urls": [
     "/ru/hokkejnye-strany",
@@ -1094,7 +1094,7 @@ module.exports = {
     "public/assets/club-needs-subscribe.js",
     "public/styles.css",
     "scripts/notify-club-needs.js",
-    "docs/club-needs-process.md",
+    "docs/runbooks/club-needs-process.md",
     "test/club-needs-subscriptions.test.js",
     "supabase/migrations/20261121120000_club_need_subscriptions.sql (отдельная ветка db/club-need-subscriptions, не в main)"
   ],
@@ -1116,7 +1116,7 @@ module.exports = {
   "limits": [
     "Не запускалось с реальным ботом и базой. Миграция не применена: для production нужна явная команда владельца. Таблицу не чистит cleanup-applications (сроки заданы retention_until)."
   ],
-  "next_step": "Владелец: создать бота игроков, применить миграцию из ветки db/club-need-subscriptions, задать переменные и setWebhook по docs/club-needs-process.md, проверить на своём аккаунте; затем CLUB_NEEDS_SUBSCRIPTIONS=on."
+  "next_step": "Владелец: создать бота игроков, применить миграцию из ветки db/club-need-subscriptions, задать переменные и setWebhook по docs/runbooks/club-needs-process.md, проверить на своём аккаунте; затем CLUB_NEEDS_SUBSCRIPTIONS=on."
 },
 {
   "id": "CASES-STRUCTURE-20261121",
@@ -1164,7 +1164,7 @@ module.exports = {
     "public/styles.css",
     "test/hreflang-consistency.test.js",
     "test/agent-profile.test.js",
-    "docs/seo-tech-audit-2026-11-23.md"
+    "docs/audits/seo-tech-audit-2026-11-23.md"
   ],
   "urls": [
     "/for-players",
@@ -1193,7 +1193,7 @@ module.exports = {
   "evidence": [
     "node /tmp audit scripts по локальному рендеру всех URL из sitemap; test/hreflang-consistency.test.js; npm test 343/343; GSC (EHA CONTROL) 23.08–20.11.2026: 57 URL без показов.",
     "Production 23.11.2026 (main 3b080dc, Deploy success): 200, self-canonical, один H1, валидный JSON-LD, hreflang de в кластере Германии и в sitemap, блок agent-by-country, подпись без «100+», nav-крошки, #next-step; lastmod не сдвинут.",
-    "GSC «Страницы» (прочитано 23.11, данные 16.11): 284 в индексе, 210 нет; «Обнаружена, не проиндексирована» 30 — 22 гида «агент в стране», USHL и юниорские Австрии/Словакии EN/RU, гид после U20, 5 старых /blog. URL Inspection: «ссылающаяся страница не найдена». Запрошено индексирование 11 URL (список в docs/seo-tech-audit-2026-11-23.md, раздел 2a)."
+    "GSC «Страницы» (прочитано 23.11, данные 16.11): 284 в индексе, 210 нет; «Обнаружена, не проиндексирована» 30 — 22 гида «агент в стране», USHL и юниорские Австрии/Словакии EN/RU, гид после U20, 5 старых /blog. URL Inspection: «ссылающаяся страница не найдена». Запрошено индексирование 11 URL (список в docs/audits/seo-tech-audit-2026-11-23.md, раздел 2a)."
   ],
   "limits": [
     "Данные GSC «Страницы» от 16.11.2026 — до деплоя PR #30; эффект ссылок проверять после пересканирования. Дневная квота запросов индексирования — около 10 URL.",

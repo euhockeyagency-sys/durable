@@ -15,7 +15,7 @@ All league rules in the new tables come from `src/league-profiles.js` (one recor
 | HockeyAllsvenskan 52 rounds, 364 games from 18 Sep 2026 | HockeyAllsvenskan schedule article | official |
 | Sweden athlete permit: salary ≥ one third of the price base amount; SEK 59,200 in 2026 | Migrationsverket athletes page; Statistics Sweden (as recorded on the HockeyEttan page). Per-month wording not re-read this time | official, wording to re-check |
 | Suomi-sarja 14 teams; no universal roster rule found | Leijonat results service; Finland guide | official / gap |
-| Mestis, Migri €1,149 | see `docs/league-profiles-factcheck.md` | official |
+| Mestis, Migri €1,149 | see `docs/factcheck/league-profiles-factcheck.md` | official |
 | CHL ages 16–20 (early entry at 15), 3 import spots, Import Draft 2026 | CHL recruitment page; CHL/WHL 23 June 2026 | official |
 | USHL tuition-free with housing and travel; NAHL no hockey tuition | NAHL pages and the US junior guide's sources | official / league pages |
 | NCAA DI age-based model (enrol by the academic year after the 19th birthday, up to five years) | NCAA Eligibility Center page | official |

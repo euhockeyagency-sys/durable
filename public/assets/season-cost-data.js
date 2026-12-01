@@ -1,7 +1,7 @@
 /* Season Cost Estimator data (public/assets/season-cost-estimator.js).
    Edit THIS file to update figures; the interface reads it as is.
 
-   Rules (see docs/season-cost-estimator-factcheck.md):
+   Rules (see docs/factcheck/season-cost-estimator-factcheck.md):
    - Only figures from a programme's or club's own published tariff/document.
    - Each entry is ONE named programme. `example: true` = one programme's
      figures, not a market average.

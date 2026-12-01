@@ -104,8 +104,8 @@ The pages above without a directory record are not duplicates: Andersen Liga is 
 | Poland 1 Liga / MHL | Regulation PDF exists in the PZHL list | Read the 1 Liga 2026/27 regulation (press reports 55% domestic players and a Polish goaltender); window dates |
 | Italy Italian Hockey League | Category B limit, goalkeeper rule, transfer deadline (page verified) | Move facts into a profile; salary sample |
 | Hungary Erste Liga / Andersen Liga | Foreign-player limits and transfer deadline (pages verified) | Re-check for 2026/27, residence and work sources |
-| UK EIHL | `docs/eihl-factcheck.md` | Import-licence rules for 2026/27, windows |
-| Switzerland National League | `docs/switzerland-factcheck.md` | Window dates, licence category rules |
+| UK EIHL | `docs/factcheck/eihl-factcheck.md` | Import-licence rules for 2026/27, windows |
+| Switzerland National League | `docs/factcheck/switzerland-factcheck.md` | Window dates, licence category rules |
 | Alps Hockey League | Club and game counts (3 Nov 2026) | Per-country import rules (AT, IT, SI) — three federations |
 | Sweden Hockeyettan | Third-party salary range | SIHF import rules for 2026/27, windows |
 | Netherlands CEHL | Former BeNe League naming | Import limits per federation (NL, BE), windows |

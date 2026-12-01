@@ -10,7 +10,7 @@
 //   node scripts/attribution-history-dry-run.js --input rows.json [--out plan.json]
 //
 // rows.json: [{ "id": "…", "source": { …applications.source… } }, …]
-// Applying the plan is a separate, owner-approved step (docs/attribution-runbook.md).
+// Applying the plan is a separate, owner-approved step (docs/runbooks/attribution-runbook.md).
 
 const fs = require("node:fs");
 const { normalizeIntent, normalizeSourcePage, normalizeCountry, normalizeLeague } = require("../src/attribution");
