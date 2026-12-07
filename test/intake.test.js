@@ -380,6 +380,12 @@ test("season plan: bilingual entry and child consent, private editable draft, no
     assert.ok(page.text.includes(`${contact}?intent=season_plan&amp;source_page=${guide}`), guide);
     const form = await request(app).get(`${contact}?intent=season_plan`).set("Host", "eha.test").expect(200);
     assert.ok(form.text.includes('id="season-plan-fields"'));
+    assert.doesNotMatch(form.text, /id="form-more"|Добавить подробности — по желанию|Add details — optional/);
+    for (const kept of ["heightCm", "weightKg", "stickHand", "videoUrls", "parentConsent"]) {
+      assert.ok(form.text.includes(`name="${kept}"`), kept);
+    }
+    const regular = await request(app).get(contact).set("Host", "eha.test").expect(200);
+    assert.match(regular.text, /id="form-more"/);
     for (const removed of ["seasonPlanRoute", "seasonPlanCitizenship", "seasonPlanBudget", "seasonPlanSchool", "seasonPlanVideo", "seasonPlanClub", "seasonPlanLeague"]) {
       assert.ok(!form.text.includes(`name="${removed}"`), removed);
     }
