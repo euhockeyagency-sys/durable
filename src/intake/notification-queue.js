@@ -37,11 +37,23 @@ function nextAttempt(now, attempts) {
   return new Date(now.getTime() + BACKOFF_MIN[Math.min(attempts - 1, BACKOFF_MIN.length - 1)] * 60_000).toISOString();
 }
 
+function isLegacyQueueError(error) {
+  return ["PGRST204", "42703"].includes(error?.code) &&
+    /\b(?:attempts|next_attempt_at)\b/i.test(String(error.message || ""));
+}
+
 async function record(services, row, existing) {
   try {
-    const result = existing
-      ? await services.supabase.from("application_notifications").update(row).eq("id", existing.id)
-      : await services.supabase.from("application_notifications").insert(row);
+    const write = (value) => existing
+      ? services.supabase.from("application_notifications").update(value).eq("id", existing.id)
+      : services.supabase.from("application_notifications").insert(value);
+    let result = await write(row);
+    // Some production deployments still have the original audit schema. Keep
+    // confirmed sent/failed receipts, but never invent retry data or resend.
+    if (isLegacyQueueError(result?.error) && ["sent", "failed"].includes(row.status)) {
+      const { attempts, next_attempt_at, ...receipt } = row;
+      result = await write(receipt);
+    }
     if (result && result.error) console.error(`${row.channel} notification audit failed`, result.error.message);
   } catch (error) {
     console.error(`${row.channel} notification audit failed`, error.message);
@@ -87,7 +99,7 @@ async function retryDue(services, config = {}, { now = () => new Date(), limit =
     .eq("status", "failed")
     .lte("next_attempt_at", now().toISOString())
     .limit(limit);
-  if (error) { console.error("Notification retry query failed", error.message); return []; }
+  if (error) { if (!isLegacyQueueError(error)) console.error("Notification retry query failed", error.message); return []; }
   const results = [];
   for (const row of data || []) {
     const { data: application, error: appError } = await services.supabase.from("applications").select("*").eq("id", row.application_id).maybeSingle();
