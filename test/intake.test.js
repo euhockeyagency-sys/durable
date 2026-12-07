@@ -380,6 +380,12 @@ test("season plan: bilingual entry and child consent, private editable draft, no
     assert.ok(page.text.includes(`${contact}?intent=season_plan&amp;source_page=${guide}`), guide);
     const form = await request(app).get(`${contact}?intent=season_plan`).set("Host", "eha.test").expect(200);
     assert.ok(form.text.includes('id="season-plan-fields"'));
+    for (const removed of ["seasonPlanRoute", "seasonPlanCitizenship", "seasonPlanBudget", "seasonPlanSchool", "seasonPlanVideo"]) {
+      assert.ok(!form.text.includes(`name="${removed}"`), removed);
+    }
+    for (const kept of ["seasonPlanSeason", "seasonPlanClub", "seasonPlanLeague"]) {
+      assert.ok(form.text.includes(`name="${kept}"`), kept);
+    }
   }
   const values = { locale: "ru", intent: "season_plan", sourcePage: "/ru/ligi/ssha-ncdc",
     playerName: "Test Prospect", birthYear: "2010", applicantType: "parent_guardian",
@@ -416,4 +422,16 @@ test("season plan draft is not shown for ordinary profiles and recognises suppli
     video_urls: ["https://www.youtube.com/watch?v=example"] });
   assert.match(draft.text, /Next step: \[review the full game/);
   assert.doesNotMatch(draft.text, /please send a recent full-game/);
+});
+
+
+test("season plan accepts the shorter profile without route, citizenship, budget, schooling or video type", async () => {
+  const services = db();
+  const app = createApp({ config: config(), services, now: () => NOW });
+  await submit(app, { intent: "season_plan", locale: "en", citizenship: "",
+    seasonPlanSeason: "2027/28", seasonPlanClub: "Example U18", seasonPlanLeague: "U18 regional" }).expect(201);
+  const row = services.rows.applications[0];
+  assert.equal(row.citizenship, "");
+  assert.equal(row.profile.videoType, null);
+  assert.deepEqual(row.source.season_plan, { season: "2027/28", route: null, school: null, league: "U18 regional", budget: null });
 });

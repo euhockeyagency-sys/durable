@@ -157,7 +157,16 @@ if(form){
     if(kicker)kicker.textContent=LANG==='en'?'Europe · NCDC · AAA / Prep':'Европа · NCDC · AAA / Prep';
     if(title)title.textContent=LANG==='en'?'EHA Season Plan':'План сезона EHA';
     if(lead)lead.textContent=LANG==='en'?'Submit one profile. An agent will review your options and suggest a primary route, a backup and the next step. No automated recommendation or roster guarantee.':'Отправьте один профиль. Агент вручную оценит варианты и предложит основной маршрут, запасной и следующий шаг. Без автоматического подбора и гарантий места.';
-    const route=q('[name="seasonPlanRoute"]',form);if(route&&params.get('league')==='usa-ncdc')route.value='ncdc';
+    // Keep the ordinary application unchanged. Its optional equivalents are
+    // hidden and not submitted when the player requests a season plan.
+    for(const name of ['citizenship','budget','preferredCountries','videoType']){
+      const field=q(`[name="${name}"]`,form);
+      if(!field)continue;
+      field.disabled=true;
+      const label=field.closest('label');if(label){label.hidden=true;label.style.display='none'}
+    }
+    const more=q('#form-more .form-note',form);
+    if(more)more.textContent=LANG==='en'?'Optional: date of birth, statistics, more video links, goals and files. EHA will ask for anything else after reviewing the profile.':'По желанию: дата рождения, статистика, дополнительные ссылки на видео, цели и файлы. Остальное EHA уточнит после рассмотрения заявки.';
   }
   updateApplicant();
   Object.entries(utm).forEach(([key,name])=>{const input=q(`[name="${name}"]`,form);if(input)input.value=params.get(key)||attribution[key]||''});q('[name="referrer"]',form).value=document.referrer||'';const sourcePageInput=q('[name="sourcePage"]',form);if(sourcePageInput){let sourcePage=(params.get('source_page')||'').trim();if(!sourcePage&&document.referrer){try{const ref=new URL(document.referrer);if(ref.origin===location.origin)sourcePage=ref.pathname}catch(error){}}if(!sourcePage&&attribution.previousPage&&attribution.previousPage!==location.pathname)sourcePage=attribution.previousPage;sourcePageInput.value=sourcePage.slice(0,300)}
@@ -168,7 +177,7 @@ if(form){
   const country=(params.get('country')||'').trim().slice(0,100),league=(params.get('league')||'').trim().slice(0,100),note=(params.get('note')||'').trim().slice(0,300),message=q('[name="message"]',form);
   let labels={countries:{},leagues:{}};try{labels=JSON.parse(q('#eha-attribution-labels')?.textContent||'{}');labels.countries=labels.countries||{};labels.leagues=labels.leagues||{}}catch(error){}
   const setField=(name,value)=>{const input=q(`[name="${name}"]`,form);if(input)input.value=value};setField('country',country);setField('league',league);
-  const displayCountry=labels.countries[country.toUpperCase()]||country,displayLeague=labels.leagues[league.toLowerCase()]||league;
+  const displayCountry=labels.countries[country.toUpperCase()]||country,displayLeague=seasonPlanEntry?'':(labels.leagues[league.toLowerCase()]||league);
   const context=[displayCountry?`${T.countryPrefix}: ${displayCountry}`:'',displayLeague?`${LANG==='en'?'Target league':'Интересующая лига'}: ${displayLeague}`:'',note].filter(Boolean).join('\n');
   if(context&&message&&!message.value.trim())message.value=context;
   if(termsEntry&&message&&!message.value.trim())message.value=LANG==='en'?'Question about EHA terms: ':'Вопрос об условиях работы EHA: ';
