@@ -7,6 +7,7 @@ import { z } from "zod";
 import { createHash } from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { tmpdir } from "node:os";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 
@@ -174,15 +175,39 @@ async function run(command, args, options = {}) {
   }
 }
 
-// Run the complete suite before publishing. The deploy installs dev dependencies
-// for this check; a missing test dependency must fail rather than skip a suite.
+// Production may install runtime dependencies only. In that case run the
+// whole suite with locked test dependencies in a private temporary directory.
 async function runTestGate() {
-  const result = await run("npm", ["test", "--", "--test-reporter=tap"], { timeout: 180_000 });
-  const output = [result.stdout, result.stderr].filter(Boolean).join("\n");
-  const summary = output.split("\n")
-    .filter((line) => /^(# (tests|pass|fail|suites)|not ok |# (Error: Cannot find module|error:))/.test(line.trim()))
-    .join("\n");
-  return { pass: result.ok, summary: summary || output.slice(-2000) };
+  let scratch;
+  try {
+    const env = { ...process.env };
+    const hasSupertest = await fs.access(path.join(REPO, "node_modules", "supertest", "package.json"))
+      .then(() => true, () => false);
+    if (!hasSupertest) {
+      scratch = await fs.mkdtemp(path.join(tmpdir(), "eha-test-deps-"));
+      for (const name of ["package.json", "package-lock.json"]) {
+        await fs.copyFile(path.join(REPO, name), path.join(scratch, name));
+      }
+      const install = await run("npm", [
+        "ci", "--include=dev", "--no-audit", "--no-fund", "--fetch-retries=1",
+        "--cache", path.join(scratch, "npm-cache")
+      ], { cwd: scratch, timeout: 120_000 });
+      if (!install.ok) {
+        return { pass: false, summary: "Could not install locked test dependencies.\n" + install.stderr.slice(-1600) };
+      }
+      env.NODE_PATH = [path.join(scratch, "node_modules"), env.NODE_PATH].filter(Boolean).join(path.delimiter);
+    }
+    const result = await run("npm", ["test", "--", "--test-reporter=tap"], { env, timeout: 180_000 });
+    const output = [result.stdout, result.stderr].filter(Boolean).join("\n");
+    const summary = output.split("\n")
+      .filter((line) => /^(# (tests|pass|fail|suites)|not ok |# (Error: Cannot find module|error:))/.test(line.trim()))
+      .join("\n");
+    return { pass: result.ok, summary: summary || output.slice(-2000) };
+  } catch (error) {
+    return { pass: false, summary: "Could not prepare the full test run: " + error.message };
+  } finally {
+    if (scratch) await fs.rm(scratch, { recursive: true, force: true }).catch(() => {});
+  }
 }
 
 // `paths` are staged explicitly (never `git add -A`) so untracked server-side
