@@ -157,16 +157,8 @@ if(form){
     if(kicker)kicker.textContent=LANG==='en'?'Europe · NCDC · AAA / Prep':'Европа · NCDC · AAA / Prep';
     if(title)title.textContent=LANG==='en'?'EHA Season Plan':'План сезона EHA';
     if(lead)lead.textContent=LANG==='en'?'Submit one profile. An agent will review your options and suggest a primary route, a backup and the next step. No automated recommendation or roster guarantee.':'Отправьте один профиль. Агент вручную оценит варианты и предложит основной маршрут, запасной и следующий шаг. Без автоматического подбора и гарантий места.';
-    // Keep the ordinary application unchanged. Its optional equivalents are
-    // hidden and not submitted when the player requests a season plan.
-    for(const name of ['citizenship','budget','preferredCountries','videoType','currentClub','currentLeague']){
-      const field=q(`[name="${name}"]`,form);
-      if(!field)continue;
-      field.disabled=true;
-      const label=field.closest('label');if(label){label.hidden=true;label.style.display='none'}
-    }
-    const more=q('#form-more .form-note',form);
-    if(more)more.textContent=LANG==='en'?'Optional: date of birth, statistics, more video links, goals and files. EHA will ask for anything else after reviewing the profile.':'По желанию: дата рождения, статистика, дополнительные ссылки на видео, цели и файлы. Остальное EHA уточнит после рассмотрения заявки.';
+    // Fallback for an older cached contact document.
+    q('#form-more',form)?.remove();
   }
   updateApplicant();
   Object.entries(utm).forEach(([key,name])=>{const input=q(`[name="${name}"]`,form);if(input)input.value=params.get(key)||attribution[key]||''});q('[name="referrer"]',form).value=document.referrer||'';const sourcePageInput=q('[name="sourcePage"]',form);if(sourcePageInput){let sourcePage=(params.get('source_page')||'').trim();if(!sourcePage&&document.referrer){try{const ref=new URL(document.referrer);if(ref.origin===location.origin)sourcePage=ref.pathname}catch(error){}}if(!sourcePage&&attribution.previousPage&&attribution.previousPage!==location.pathname)sourcePage=attribution.previousPage;sourcePageInput.value=sourcePage.slice(0,300)}

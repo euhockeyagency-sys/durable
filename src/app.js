@@ -950,7 +950,8 @@ function servePublic(req, res, config, now, schemaState) {
   if (SHARED_ROOT_ALLOW.test(requested)) {
     candidates.push(path.resolve(config.publicDir, `.${requested}`));
   }
-  const context = { locale, logicalPath, urlPrefix, now, schemaState };
+  const seasonPlan = logicalPath === "/contact" && new URLSearchParams(queryString).get("intent")?.trim() === "season_plan";
+  const context = { locale, logicalPath, urlPrefix, now, schemaState, seasonPlan };
 
   const tryNext = (index) => {
     if (index >= candidates.length) {
@@ -1051,6 +1052,11 @@ function renderBody(data, extension, config, context) {
   if (extension === ".html" && html.includes("{{DEADLINE:")) html = html.replace(/\{\{DEADLINE:([a-z0-9-]+):([a-z]+)\}\}/g, (_m, id, part) => deadline(id, part, locale, { time: false }));
   if (extension === ".html" && html.includes("{{ATTRIBUTION_LABELS}}")) html = html.replace("{{ATTRIBUTION_LABELS}}", JSON.stringify(labelsFor(locale)).replace(/</g, "\\u003c"));
   if (extension === ".html" && html.includes("{{MEASUREMENTS}}")) html = applyMeasurements(html, true); // owner decision 18.11.2026: height, weight and stick hand stay required in the main form
+  // The pilot has no additional-details section. Move any required measurements
+  // to the main form first, then remove the optional block from the response.
+  if (extension === ".html" && context.seasonPlan) {
+    html = html.replace(/<details class="form-more" id="form-more">[\s\S]*?<\/details>/, "");
+  }
   // League profiles (src/league-profiles.js): league page body, FAQ JSON-LD and
   // rule summaries on country guides, all from one record per league.
   if (extension === ".html" && (html.includes("<!-- LEAGUE_") || html.includes("<!-- IMPORT_RULES_TABLE -->"))) html = applyLeagueProfiles(html, logicalPath, locale);
