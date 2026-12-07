@@ -97,7 +97,9 @@ test("country cases come from the shared data by country code and skip pending o
   for (const p of pending) assert.ok(!block.includes(p), `pending case shown: ${p}`);
   const sk = read("en/guides/hockey-in-slovakia.html");
   const skBlock = sk.slice(sk.indexOf("<!-- CASES:START -->"), sk.indexOf("<!-- CASES:END -->"));
-  assert.ok(!skBlock.includes('id="country-cases"'), "no confirmed Slovak cases, block must stay empty");
+  const confirmedSK = cases.filter((c) => c.countryCode === "SK" && c.publish && c.status !== "pending");
+  assert.equal(skBlock.includes('id="country-cases"'), confirmedSK.length > 0);
+  for (const c of confirmedSK) assert.ok(skBlock.includes(c.player), c.player);
 });
 
 test("homepage hockey markets link every country to its guide", () => {
