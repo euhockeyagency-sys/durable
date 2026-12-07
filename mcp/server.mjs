@@ -174,34 +174,14 @@ async function run(command, args, options = {}) {
   }
 }
 
-// Runs `npm test` and reports whether it's safe to push. The server only has
-// production dependencies installed (deploy.sh runs `npm ci --omit=dev`), so
-// test/app.test.js can't load there (needs supertest) — that HTTP-level suite,
-// including the crawler link-graph guards, still runs in GitHub Actions on
-// every push and blocks deployment on its own. What runs here (config.test.js,
-// locales.test.js) still catches the PAGES-table invariants that guard the
-// language switcher and hreflang, which is the class of bug worth stopping
-// before it leaves this machine.
+// Run the complete suite before publishing. The deploy installs dev dependencies
+// for this check; a missing test dependency must fail rather than skip a suite.
 async function runTestGate() {
-  const result = await run("npm", ["test"], { timeout: 180_000 });
+  const result = await run("npm", ["test", "--", "--test-reporter=tap"], { timeout: 180_000 });
   const output = [result.stdout, result.stderr].filter(Boolean).join("\n");
   const summary = output.split("\n")
-    .filter((line) => /^(# (tests|pass|fail|suites)|not ok )/.test(line.trim()))
+    .filter((line) => /^(# (tests|pass|fail|suites)|not ok |# (Error: Cannot find module|error:))/.test(line.trim()))
     .join("\n");
-  const missingDevDeps = /Cannot find module 'supertest'/.test(output);
-  if (missingDevDeps) {
-    // A suite that fails only because it needs supertest can't load without dev
-    // dependencies; CI still runs it. Decide from the file's own source instead
-    // of a hard-coded name, so newly added supertest suites (bonus-locales.test.js
-    // did this) don't silently block every push.
-    const otherFailures = [];
-    for (const line of output.split("\n").map((entry) => entry.trim()).filter((entry) => /^not ok /.test(entry))) {
-      const file = line.match(/^not ok \d+ - (test\/\S+\.js)$/)?.[1];
-      const needsSupertest = file && /require\(["']supertest["']\)/.test(await fs.readFile(path.join(REPO, file), "utf8").catch(() => ""));
-      if (!needsSupertest) otherFailures.push(line);
-    }
-    return { pass: otherFailures.length === 0, summary };
-  }
   return { pass: result.ok, summary: summary || output.slice(-2000) };
 }
 
@@ -565,14 +545,8 @@ function makeServer() {
     inputSchema: {},
     annotations: READ_ONLY
   }, async () => {
-    // Same verdict as the push gate: suites that need supertest can't load on
-    // the production install and are run by CI on every push instead.
     const gate = await runTestGate();
-    return text(
-      `${gate.pass ? "OK — no failures in the suites that can run here" : "TESTS FAILED"}\n${gate.summary}\n\n`
-      + "Suites that need supertest (HTTP routing, crawler link guards) only run in GitHub Actions on push; "
-      + "a red run there blocks deployment."
-    );
+    return text(`${gate.pass ? "OK — all tests passed" : "TESTS FAILED"}\n${gate.summary}`);
   });
 
   return server;
