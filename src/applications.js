@@ -13,7 +13,8 @@ const sha256 = (value) => crypto.createHash("sha256").update(value).digest("hex"
 function payloadHashOf(value, extras) {
   return sha256(JSON.stringify([
     value.email, value.playerName.toLowerCase(), value.birthYear, value.position, value.currentClub,
-    value.eliteProspectsUrl, value.videoUrls, value.message, extras.birthDate, extras.profile.stats, extras.profile.goals
+    value.eliteProspectsUrl, value.videoUrls, value.message, extras.birthDate, extras.profile.stats, extras.profile.goals,
+    ...(value.source?.season_plan ? [value.source.season_plan, value.citizenship] : [])
   ]));
 }
 
@@ -61,7 +62,9 @@ function createApplicationHandler({ config, services, now = () => new Date(), ra
     const photo = Array.isArray(req.files) ? null : (((req.files || {}).photo || [])[0] || null);
     // The photo counts towards the same limits (3 files, 10 MiB in total).
     const validation = validateApplication(req.body || {}, photo ? [...files, photo] : files, now(), Boolean(config.turnstileConfigured), locale, { measurementsRequired: true }); // owner decision 18.11.2026: always required
-    const extras = parseProfileExtras(req.body || {}, { birthYear: validation.value.birthYear, position: validation.value.position, locale });
+    const plan = validation.value.source.season_plan;
+    const profileInput = plan ? { ...req.body, currentLeague: plan.league, budget: plan.budget, citizenship: validation.value.citizenship, videoType: req.body?.seasonPlanVideo || req.body?.videoType } : req.body;
+    const extras = parseProfileExtras(profileInput || {}, { birthYear: validation.value.birthYear, position: validation.value.position, locale });
     const errors = { ...validation.errors, ...extras.errors };
     if (photo && !["image/jpeg", "image/png"].includes(photo.mimetype)) errors.photo = locale === "en" ? "The photo must be a JPG or PNG image." : "Фото должно быть в формате JPG или PNG.";
     if (Object.keys(errors).length) {

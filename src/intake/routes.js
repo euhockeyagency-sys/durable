@@ -7,6 +7,7 @@ const { buildPlayerCardPdf, fileName } = require("./player-card-pdf");
 const { CATEGORY_LABELS, CATEGORIES, effectiveCategory } = require("./assessment");
 const { retryDue, cardFor } = require("./notification-queue");
 const { statLine } = require("./agent-card");
+const { seasonPlanDraft } = require("./season-plan");
 
 const sha256 = (v) => crypto.createHash("sha256").update(String(v)).digest("hex");
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -130,15 +131,21 @@ function renderDetail(adminPath, a, { csrf, notifications = [], card = "", share
   const p = a.profile || {};
   const s = a.assessment || {};
   const cat = effectiveCategory(s, a.assessment_override);
+  const plan = seasonPlanDraft(a);
+  const planBox = plan ? `<div class="box" id="eha-season-plan"><h2>${plan.ru ? "План сезона EHA: черновик ответа" : "EHA Season Plan: reply draft"}</h2>` +
+    `<p>${plan.ru ? "Проверьте данные, заполните пометки в скобках и скопируйте ответ. Черновик не сохраняется и не отправляется автоматически." : "Review the details, fill in the placeholders, then copy the reply. This draft is not saved or sent automatically."}</p>` +
+    `<textarea id="season-plan-draft" rows="15" spellcheck="false" aria-label="${plan.ru ? "Черновик плана сезона" : "Season plan draft"}">${esc(plan.text)}</textarea>` +
+    `<button type="button" id="season-plan-copy">${plan.ru ? "Скопировать ответ" : "Copy reply"}</button> <span id="season-plan-copy-status" role="status"></span></div>` +
+    `<script>document.getElementById("season-plan-copy").addEventListener("click",async function(){var t=document.getElementById("season-plan-draft"),s=document.getElementById("season-plan-copy-status");try{await navigator.clipboard.writeText(t.value);s.textContent=${JSON.stringify(plan.ru ? "Скопировано" : "Copied")};}catch(e){t.focus();t.select();s.textContent=${JSON.stringify(plan.ru ? "Текст выделен. Скопируйте его вручную." : "Text selected. Copy it manually.")};}});</script>` : "";
   const row = (k, v) => `<tr><th>${esc(k)}</th><td>${v}</td></tr>`;
   const form = (action, inner, label) => `<form method="post" action="${adminPath}/applications/${esc(a.id)}/${action}"><input type="hidden" name="csrf" value="${esc(csrf)}">${inner}<button type="submit">${esc(label)}</button></form>`;
   const stats = (p.stats || []).map((r) => `<li>${esc(statLine(r))}</li>`).join("") || "<li>—</li>";
-  return `<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>${esc(a.reference_code)} · EHA admin</title>` +
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(a.reference_code)} · EHA admin</title>` +
     `<style>body{font:14px/1.45 system-ui,sans-serif;margin:24px;max-width:1100px;color:#0b1520}table{border-collapse:collapse;width:100%;margin:8px 0 20px}th,td{border:1px solid #ccd3d9;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f2f4f6;width:240px}.box{border:1px solid #ccd3d9;padding:12px;margin:12px 0;background:#fbfcfd}.warn{color:#8a5a00}pre{white-space:pre-wrap;background:#f6f7f9;padding:10px}form{margin:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}textarea{width:100%}</style></head><body>` +
     `<p><a href="${adminPath}">← All applications</a></p><h1>${esc(a.player_name)} <small>${esc(a.reference_code)}</small></h1>` +
     (a.previous_application_id ? `<p class="warn">Resubmission: previous application <a href="${adminPath}/applications/${esc(a.previous_application_id)}">${esc(a.previous_application_id)}</a></p>` : "") +
     (a.review_requested_at ? `<p class="warn">The player asked for a manual review on ${esc(a.review_requested_at)}.</p>` : "") +
-    `<h2>Player-confirmed data</h2><table>` +
+    planBox + `<h2>Player-confirmed data</h2><table>` +
     row("Birth", esc(a.birth_date || a.birth_year)) + row("Position / hand", `${esc(a.position)} / ${esc(a.stick_hand || "—")}`) +
     row("Height / weight", `${esc(a.height_cm ?? "—")} cm / ${esc(a.weight_kg ?? "—")} kg`) +
     row("Citizenship (stated, not a verified passport)", esc((p.citizenships || [a.citizenship]).join(", "))) +

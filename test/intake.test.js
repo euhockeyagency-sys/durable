@@ -363,3 +363,57 @@ test("owner token never appears in URLs or server logs", async () => {
   }
   assert.ok(lines.every((line) => !line.includes(a.body.ownerToken) && !line.includes("y".repeat(40))));
 });
+
+test("season plan: bilingual entry and child consent, private editable draft, no automatic family reply", async () => {
+  const services = db();
+  const app = createApp({ config: config(), services, now: () => NOW });
+  for (const [guide, contact, label] of [
+    ["/leagues/usa-ncdc", "/contact", "Request a Season Plan"],
+    ["/guides/hockey-academies-in-north-america", "/contact", "Request a Season Plan"],
+    ["/junior-hockey-for-parents", "/contact", "Request a Season Plan"],
+    ["/ru/ligi/ssha-ncdc", "/ru/contact", "Получить план сезона"],
+    ["/ru/guides/hokkejnye-akademii-severnoj-ameriki", "/ru/contact", "Получить план сезона"],
+    ["/ru/yuniorskij-hokkej-roditelyam", "/ru/contact", "Получить план сезона"]
+  ]) {
+    const page = await request(app).get(guide).set("Host", "eha.test").expect(200);
+    assert.ok(page.text.includes(label), guide);
+    assert.ok(page.text.includes(`${contact}?intent=season_plan&amp;source_page=${guide}`), guide);
+    const form = await request(app).get(`${contact}?intent=season_plan`).set("Host", "eha.test").expect(200);
+    assert.ok(form.text.includes('id="season-plan-fields"'));
+  }
+  const values = { locale: "ru", intent: "season_plan", sourcePage: "/ru/ligi/ssha-ncdc",
+    playerName: "Test Prospect", birthYear: "2010", applicantType: "parent_guardian",
+    seasonPlanSeason: "2027/28", seasonPlanRoute: "ncdc", seasonPlanSchool: "required",
+    seasonPlanBudget: "USD 20 000–25 000", seasonPlanClub: "Club A <test>",
+    seasonPlanLeague: "U18 regional", seasonPlanCitizenship: "Testonia",
+    parentName: "Sample Parent", parentContact: "parent@example.test" };
+  const rejected = await submit(app, values).expect(400);
+  assert.ok(rejected.body.errors.parentConsent);
+  const res = await submit(app, { ...values, parentConsent: "true" }).expect(201);
+  const row = services.rows.applications[0];
+  assert.equal(row.current_club, "Club A <test>");
+  assert.equal(row.citizenship, "Testonia");
+  assert.equal(row.profile.currentLeague, "U18 regional");
+  assert.deepEqual(row.source.season_plan, { season: "2027/28", route: "ncdc", school: "required", league: "U18 regional", budget: "USD 20 000–25 000" });
+  assert.doesNotMatch(JSON.stringify(res.body), /USD 20|план сезона|Primary route/);
+  assert.ok(services.sent.every(([channel]) => channel === "telegram"), "existing agent notifications only");
+  await request(app).get(`/admin/applications/${row.id}`).expect(303);
+  const login = await request(app).post("/admin/login").type("form").send({ password: ADMIN_PASSWORD });
+  const cookie = login.headers["set-cookie"].map((c) => c.split(";")[0]).find((c) => c.startsWith("eha_admin="));
+  const admin = await request(app).get(`/admin/applications/${row.id}`).set("Cookie", cookie).expect(200);
+  assert.match(admin.text, /План сезона EHA: черновик ответа/);
+  assert.match(admin.text, /Club A &lt;test&gt;/);
+  assert.match(admin.text, /Запасной маршрут/);
+  assert.match(admin.text, /полный матч/);
+  assert.match(admin.text, /не сохраняется и не отправляется автоматически/);
+});
+
+test("season plan draft is not shown for ordinary profiles and recognises supplied full-game video", () => {
+  const { seasonPlanDraft } = require("../src/intake/season-plan");
+  assert.equal(seasonPlanDraft({ source: { intent: "free_assessment" } }), null);
+  const draft = seasonPlanDraft({ player_name: "Example", birth_year: 2009,
+    source: { intent: "season_plan", locale: "en" }, profile: { videoType: "full_game" },
+    video_urls: ["https://www.youtube.com/watch?v=example"] });
+  assert.match(draft.text, /Next step: \[review the full game/);
+  assert.doesNotMatch(draft.text, /please send a recent full-game/);
+});

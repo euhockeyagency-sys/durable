@@ -78,8 +78,16 @@ function validateApplication(body, files, now = new Date(), requireTurnstile = t
   const heightCm = Number(body.heightCm);
   const weightKg = Number(body.weightKg);
   const playerName = text(body.playerName, 120);
-  const citizenship = text(body.citizenship, 100);
-  const currentClub = text(body.currentClub, 160);
+  const seasonPlan = normalizeIntent(body.intent).intent === "season_plan";
+  const citizenship = text((seasonPlan && body.seasonPlanCitizenship) || body.citizenship, 100);
+  const currentClub = text((seasonPlan && body.seasonPlanClub) || body.currentClub, 160);
+  const planValue = (name, values) => {
+    const value = text(body[name], 24);
+    return values.includes(value) ? value : null;
+  };
+  const seasonInput = text(body.seasonPlanSeason, 7);
+  const season = /^20\d{2}\/\d{2}$/.test(seasonInput) &&
+    (Number(seasonInput.slice(0,4)) + 1) % 100 === Number(seasonInput.slice(5)) ? seasonInput : null;
   const phone = text(body.phone, 60);
   const email = text(body.email, 160).toLowerCase();
   const position = text(body.position, 20);
@@ -168,7 +176,14 @@ function validateApplication(body, files, now = new Date(), requireTurnstile = t
       utm_content: text(body.utmContent, 160) || null,
       utm_term: text(body.utmTerm, 160) || null,
       referrer: text(body.referrer, 500) || null,
-      calculator: calculatorContext(body)
+      calculator: calculatorContext(body),
+      ...(seasonPlan ? { season_plan: {
+        season,
+        route: planValue("seasonPlanRoute", ["europe", "ncdc", "aaa_prep", "undecided"]),
+        school: planValue("seasonPlanSchool", ["required", "not_required", "undecided"]),
+        league: text(body.seasonPlanLeague || body.currentLeague, 120) || null,
+        budget: text(body.seasonPlanBudget || body.budget, 120) || null
+      } } : {})
     },
     turnstileToken: text(body["cf-turnstile-response"], 2048)
   };
