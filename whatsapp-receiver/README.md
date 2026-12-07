@@ -1,0 +1,3 @@
+# EHA test-only WhatsApp receiver
+
+Run `node --test whatsapp-receiver/server.test.cjs`. Deploy only the dedicated Railway branch. Public routes: `/healthz` and `/webhook/whatsapp`. Incoming processing is off until service-scoped `WHATSAPP_VERIFY_TOKEN`, `META_APP_SECRET`, `WHATSAPP_TEST_PHONE_ID`, and `WHATSAPP_TEST_SENDER` are configured with dedicated test credentials. Do not use a live business number. Duplicate notice suppression is in memory. No WhatsApp or Telegram sends, no chat history, and no message contents stored. Only a generic audit marker is logged when a valid event from the single authorized test sender is received.
