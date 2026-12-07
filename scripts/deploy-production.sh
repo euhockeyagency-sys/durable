@@ -7,8 +7,7 @@ main() {
   cd /opt/eha
   bash scripts/sync-checkout.sh
   node scripts/generate-lastmod.js
-  # The on-server publication gate also runs HTTP tests using Supertest.
-  npm ci --include=dev
+  npm ci --omit=dev
   systemctl restart eha
   bash scripts/install-mcp.sh
 
