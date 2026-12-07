@@ -1,6 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const { tmpdir } = require("node:os");
 const path = require("node:path");
 const request = require("supertest");
 const { createApp } = require("../src/app");
@@ -1325,14 +1326,41 @@ test("LCP: hero text is visible from the first paint (animation moves it, never 
   assert.doesNotMatch(css, /\.hero \.kicker,\.hero h1 span,\.hero \.lead,\.hero \.actions,\.hero \.note\{opacity:0/);
 });
 
-test("sitemaps carry the same ru/en/x-default alternates as the page head", async () => {
-  const app = createApp({ config: config(), services: serviceMock() });
-  const en = await request(app).get("/sitemap.xml").set("Host", "eha.test").expect(200);
-  assert.match(en.text, /xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/);
-  assert.match(en.text, /<loc>https:\/\/eha\.test\/for-players<\/loc><xhtml:link rel="alternate" hreflang="ru" href="https:\/\/eha\.test\/ru\/players"\/><xhtml:link rel="alternate" hreflang="en" href="https:\/\/eha\.test\/for-players"\/><xhtml:link rel="alternate" hreflang="x-default" href="https:\/\/eha\.test\/for-players"\/><\/url>/);
-  const ru = await request(app).get("/ru/sitemap.xml").set("Host", "eha.test").expect(200);
-  assert.match(ru.text, /<loc>https:\/\/eha\.test\/ru\/players<\/loc><xhtml:link rel="alternate" hreflang="ru" href="https:\/\/eha\.test\/ru\/players"\/>/);
-  assert.equal((en.text.match(/<url>/g) || []).length, (en.text.match(/hreflang="x-default"/g) || []).length, "every EN page has a pair");
+test("sitemaps carry the same ru/en/x-default alternates as the page head", async (t) => {
+  const tmp = fs.mkdtempSync(path.join(tmpdir(), "eha-sitemap-"));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  const lastmodPath = path.join(tmp, "lastmod.json");
+  fs.writeFileSync(lastmodPath, JSON.stringify({
+    "public/en/for-players.html": "2026-12-07",
+    "public/ru/players.html": "2026-12-06"
+  }));
+  const app = createApp({ config: config({ lastmodPath }), services: serviceMock() });
+  const expected = {
+    ru: "https://eha.test/ru/players",
+    en: "https://eha.test/for-players",
+    "x-default": "https://eha.test/for-players"
+  };
+  const alternates = (markup) => Object.fromEntries(
+    Array.from(markup.matchAll(/(?:xhtml:link|link) rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g),
+      ([, lang, href]) => [lang, href])
+  );
+
+  for (const [sitemap, pagePath, date] of [
+    ["/sitemap.xml", "/for-players", "2026-12-07"],
+    ["/ru/sitemap.xml", "/ru/players", "2026-12-06"]
+  ]) {
+    const { text: xml } = await request(app).get(sitemap).set("Host", "eha.test").expect(200);
+    assert.ok(xml.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'));
+    const entry = Array.from(xml.matchAll(/<url>(.*?)<\/url>/g), match => match[1])
+      .find(row => row.includes(`<loc>https://eha.test${pagePath}</loc>`));
+    assert.ok(entry, `sitemap entry for ${pagePath}`);
+    assert.ok(entry.includes(`<lastmod>${date}</lastmod>`));
+    assert.deepEqual(alternates(entry), expected);
+    const { text: html } = await request(app).get(pagePath).set("Host", "eha.test").expect(200);
+    assert.deepEqual(alternates(html.split("</head>")[0]), expected);
+    assert.equal((xml.match(/<url>/g) || []).length,
+      (xml.match(/hreflang="x-default"/g) || []).length, "every sitemap page has a pair");
+  }
 });
 
 test("admin pack 1: phone layout, contact buttons, missing details with a ready message", async () => {
