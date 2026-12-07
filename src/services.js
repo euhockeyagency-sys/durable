@@ -1,7 +1,8 @@
 const { createClient } = require("@supabase/supabase-js");
 const { Resend } = require("resend");
+const { telegramContactBlock } = require("./intake/telegram-contact");
 
-function createServices(config) {
+function createServices(config, { telegramFetch = globalThis.fetch } = {}) {
   const supabase = config.applicationConfigured
     ? createClient(config.supabaseUrl, config.supabaseSecretKey, {
       auth: { persistSession: false, autoRefreshToken: false }
@@ -46,12 +47,31 @@ function createServices(config) {
       return result.data?.id || null;
     },
     async sendTelegram(application, text) {
-      const response = await fetch(`https://api.telegram.org/bot${config.telegramBotToken}/sendMessage`, {
+      const baseText = text || notificationText(application);
+      const contact = telegramContactBlock(application);
+      let privateChat = false;
+      // Contact details must not be delivered to a group or channel. Verify
+      // with Telegram before adding them; ordinary alerts still work if the
+      // verification is unavailable.
+      if (contact) {
+        try {
+          const check = await telegramFetch(`https://api.telegram.org/bot${config.telegramBotToken}/getChat`, {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: config.telegramChatId }),
+            signal: AbortSignal.timeout(4000)
+          });
+          const chat = await check.json();
+          privateChat = check.ok && chat.ok === true && chat.result?.type === "private"
+            && String(chat.result.id) === String(config.telegramChatId).trim();
+        } catch { /* preserve the original alert without personal contacts */ }
+      }
+      const message = privateChat ? `${contact}\n\n${baseText}`.slice(0, 3900) : baseText;
+      const response = await telegramFetch(`https://api.telegram.org/bot${config.telegramBotToken}/sendMessage`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           chat_id: config.telegramChatId,
-          text: text || notificationText(application),
+          text: message,
           disable_web_page_preview: true
         }),
         signal: AbortSignal.timeout(10_000)
