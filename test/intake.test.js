@@ -380,10 +380,10 @@ test("season plan: bilingual entry and child consent, private editable draft, no
     assert.ok(page.text.includes(`${contact}?intent=season_plan&amp;source_page=${guide}`), guide);
     const form = await request(app).get(`${contact}?intent=season_plan`).set("Host", "eha.test").expect(200);
     assert.ok(form.text.includes('id="season-plan-fields"'));
-    for (const removed of ["seasonPlanRoute", "seasonPlanCitizenship", "seasonPlanBudget", "seasonPlanSchool", "seasonPlanVideo"]) {
+    for (const removed of ["seasonPlanRoute", "seasonPlanCitizenship", "seasonPlanBudget", "seasonPlanSchool", "seasonPlanVideo", "seasonPlanClub", "seasonPlanLeague"]) {
       assert.ok(!form.text.includes(`name="${removed}"`), removed);
     }
-    for (const kept of ["seasonPlanSeason", "seasonPlanClub", "seasonPlanLeague"]) {
+    for (const kept of ["seasonPlanSeason", "videoUrls", "parentConsent"]) {
       assert.ok(form.text.includes(`name="${kept}"`), kept);
     }
   }
@@ -425,13 +425,15 @@ test("season plan draft is not shown for ordinary profiles and recognises suppli
 });
 
 
-test("season plan accepts the shorter profile without route, citizenship, budget, schooling or video type", async () => {
+test("season plan accepts the shorter profile without current club, current league or other optional details", async () => {
   const services = db();
   const app = createApp({ config: config(), services, now: () => NOW });
-  await submit(app, { intent: "season_plan", locale: "en", citizenship: "",
-    seasonPlanSeason: "2027/28", seasonPlanClub: "Example U18", seasonPlanLeague: "U18 regional" }).expect(201);
+  await submit(app, { intent: "season_plan", locale: "en", citizenship: "", currentClub: "", currentLeague: "",
+    seasonPlanSeason: "2027/28" }).expect(201);
   const row = services.rows.applications[0];
   assert.equal(row.citizenship, "");
   assert.equal(row.profile.videoType, null);
-  assert.deepEqual(row.source.season_plan, { season: "2027/28", route: null, school: null, league: "U18 regional", budget: null });
+  assert.equal(row.current_club, "");
+  assert.equal(row.profile.currentLeague, null);
+  assert.deepEqual(row.source.season_plan, { season: "2027/28", route: null, school: null, league: null, budget: null });
 });

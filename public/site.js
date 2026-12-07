@@ -159,7 +159,7 @@ if(form){
     if(lead)lead.textContent=LANG==='en'?'Submit one profile. An agent will review your options and suggest a primary route, a backup and the next step. No automated recommendation or roster guarantee.':'Отправьте один профиль. Агент вручную оценит варианты и предложит основной маршрут, запасной и следующий шаг. Без автоматического подбора и гарантий места.';
     // Keep the ordinary application unchanged. Its optional equivalents are
     // hidden and not submitted when the player requests a season plan.
-    for(const name of ['citizenship','budget','preferredCountries','videoType']){
+    for(const name of ['citizenship','budget','preferredCountries','videoType','currentClub','currentLeague']){
       const field=q(`[name="${name}"]`,form);
       if(!field)continue;
       field.disabled=true;
