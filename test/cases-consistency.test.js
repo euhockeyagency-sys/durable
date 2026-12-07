@@ -38,3 +38,21 @@ test("family relation is disclosed correctly: the twins are brothers of the agen
   assert.match(read("en/cases.html"), /Disclosure: Semyon and his twin Matvei are brothers of EHA agent Viachaslau Marshchonak/);
   assert.match(read("ru/cases.html"), /Раскрываем: Семён и его брат-близнец Матвей — братья агента EHA Вячеслава Морщенка/);
 });
+
+test("public Instagram announcements are shown without counting agency-only cases as confirmed", () => {
+  const imported = cases.filter((c) => c.publish && c.announcement);
+  assert.equal(imported.length, 17);
+  assert.equal(new Set(imported.map((c) => c.announcement)).size, imported.length);
+  for (const lang of ["en", "ru"]) {
+    const html = read(`${lang}/cases.html`).replace(/<!--[\s\S]*?-->/g, "");
+    const cards = [...html.matchAll(/<article>[\s\S]*?<h2>([^<]+)<\/h2>[\s\S]*?<\/article>/g)];
+    assert.equal(cards.length, cases.filter((c) => c.publish).length);
+    assert.equal(new Set(cards.map((m) => m[1])).size, cards.length, lang);
+    for (const c of imported) {
+      const card = cards.find((m) => m[1] === c.player)?.[0];
+      assert.ok(card?.includes(`href="${c.announcement}"`), c.player);
+      assert.equal(card.includes('evidence-badge pending'), c.status === "pending", c.player);
+      if (c.status === "pending") assert.equal(c.source, c.announcement, c.player);
+    }
+  }
+});

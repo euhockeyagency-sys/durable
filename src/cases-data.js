@@ -1,7 +1,7 @@
 // Confirmed EHA transfers, one record per published case (source: /cases).
 // countryCode = ISO 3166-1 alpha-2 of the destination country; used to place a
 // case on that country's guide. status: elite_prospects_history | club_announcement
-// | pending (pending is never shown). season: null when no source states it.
+// | pending (shown on /cases when published, never on country guides). season: null when no source states it.
 // quote (optional): { en, ru } short confirmed quote from the player or family,
 // published only with consent; shown on the country guide under the case.
 // story (optional): { start, task, work, result }, each { en, ru }; only facts
@@ -605,6 +605,278 @@ module.exports = [
     "note": {
       "en": "Belarusian centre. Route: Team Belarus U18 → Potomac Patriots (USPHL Premier, 2022–2024, 93 points in 2023/24) → Pueblo Bulls (NCDC, 2024/25) → Austin Bruins (NAHL, 2025/26) → Augustana University (NCAA, from 2026/27). Every step is in his Elite Prospects history; the NCAA move was confirmed there on 29 December 2025. Disclosure: Matvei and his twin Semyon are brothers of EHA agent Viachaslau Marshchonak; EHA handled each step of the route.",
       "ru": "Белорусский центральный нападающий. Маршрут: сборная Беларуси U18 → Potomac Patriots (USPHL Premier, 2022–2024, 93 очка в 2023/24) → Pueblo Bulls (NCDC, 2024/25) → Austin Bruins (NAHL, 2025/26) → Augustana University (NCAA, с сезона 2026/27). Каждый шаг отражён в истории на Elite Prospects; переход в NCAA подтверждён там 29 декабря 2025. Раскрываем: Матвей и его брат-близнец Семён — братья агента EHA Вячеслава Морщенка; каждый шаг маршрута вёл EHA."
+    }
+  },
+  {
+    "player": "Richard Pecko",
+    "countryCode": "US",
+    "league": "NCDC",
+    "team": "Chicago Union",
+    "season": "2026/27",
+    "status": "elite_prospects_history",
+    "source": "https://www.eliteprospects.com/player/978154/richard-pecko",
+    "announcement": "https://www.instagram.com/p/DgM8WTPstBf/",
+    "publish": true,
+    "media": [],
+    "note": {
+      "en": "EHA announced the move to Chicago Union. The independent source documents the player’s connection to that team.",
+      "ru": "EHA сообщило о переходе в Chicago Union. В независимом источнике есть запись об игроке и этой команде."
+    }
+  },
+  {
+    "player": "Mihael Smilanskiy",
+    "countryCode": "SK",
+    "league": "",
+    "team": "HK Skalica U16",
+    "season": "2026/27",
+    "status": "elite_prospects_history",
+    "source": "https://www.eliteprospects.com/player/1093299/mihael-smilanskiy",
+    "announcement": "https://www.instagram.com/p/Dfz6XQOMcco/",
+    "publish": true,
+    "media": [],
+    "note": {
+      "en": "EHA announced the move to HK Skalica U16. The independent source documents the player’s connection to that team.",
+      "ru": "EHA сообщило о переходе в HK Skalica U16. В независимом источнике есть запись об игроке и этой команде."
+    }
+  },
+  {
+    "player": "Ažbe Miler",
+    "countryCode": "SK",
+    "league": "",
+    "team": "HK Skalica U18",
+    "season": "2026/27",
+    "status": "elite_prospects_history",
+    "source": "https://www.eliteprospects.com/player/1218412/azbe-miler",
+    "announcement": "https://www.instagram.com/p/Derm4WfoaAa/",
+    "publish": true,
+    "media": [],
+    "note": {
+      "en": "EHA announced the move to HK Skalica U18. The independent source documents the player’s connection to that team.",
+      "ru": "EHA сообщило о переходе в HK Skalica U18. В независимом источнике есть запись об игроке и этой команде."
+    }
+  },
+  {
+    "player": "Niilo Ekola",
+    "countryCode": "EE",
+    "league": "",
+    "team": "HC Everest Kohtla-Järve",
+    "season": "2026/27",
+    "status": "elite_prospects_history",
+    "source": "https://www.eliteprospects.com/player/723560/niilo-ekola",
+    "announcement": "https://www.instagram.com/p/Dd9sqNCsXa7/",
+    "publish": true,
+    "media": [],
+    "note": {
+      "en": "EHA announced the move to HC Everest Kohtla-Järve. The independent source documents the player’s connection to that team.",
+      "ru": "EHA сообщило о переходе в HC Everest Kohtla-Järve. В независимом источнике есть запись об игроке и этой команде."
+    }
+  },
+  {
+    "player": "Samien Szalfetter",
+    "countryCode": "SE",
+    "league": "U16 Div.1",
+    "team": "Järna SK U16 2",
+    "season": "2026/27",
+    "status": "elite_prospects_history",
+    "source": "https://www.eliteprospects.com/player/1131635/samien-szalfetter",
+    "announcement": "https://www.instagram.com/reel/DdBoAqCM9Ao/",
+    "publish": true,
+    "media": [],
+    "note": {
+      "en": "EHA announced a move to Järna SK’s U16 programme. Elite Prospects records appearances for Järna SK U16 2 and the club’s U15 teams.",
+      "ru": "EHA сообщило о переходе в программу Järna SK U16. В Elite Prospects есть матчи за Järna SK U16 2 и команды клуба U15."
+    }
+  },
+  {
+    "player": "Esen Gendunov",
+    "countryCode": "US",
+    "league": "NCDC",
+    "team": "Potomac Patriots",
+    "season": "2026/27",
+    "status": "elite_prospects_history",
+    "source": "https://www.eliteprospects.com/transfer/2026/09/02/esen-gendunov-in-a-confirmed-transaction-to-potomac-patriots/648412",
+    "announcement": "https://www.instagram.com/reel/DcnyKpvM9G7/",
+    "publish": true,
+    "media": [],
+    "note": {
+      "en": "EHA announced the move to Potomac Patriots. The independent source documents the player’s connection to that team.",
+      "ru": "EHA сообщило о переходе в Potomac Patriots. В независимом источнике есть запись об игроке и этой команде."
+    }
+  },
+  {
+    "player": "Kasperi Lehtonen",
+    "countryCode": "SE",
+    "league": "",
+    "team": "Åmåls SK",
+    "season": "2024/25",
+    "status": "elite_prospects_history",
+    "source": "https://www.eliteprospects.com/transfer/2025/07/14/kasperi-lehtonen-in-a-confirmed-transaction-to-ornskoldsvik-hf/601147",
+    "announcement": "https://www.instagram.com/reel/C8KnZdegmmj/",
+    "publish": true,
+    "media": [],
+    "note": {
+      "en": "EHA announced the move to Åmåls SK. The independent source documents the player’s connection to that team.",
+      "ru": "EHA сообщило о переходе в Åmåls SK. В независимом источнике есть запись об игроке и этой команде."
+    }
+  },
+  {
+    "player": "Armands Sorokins",
+    "countryCode": "SE",
+    "league": "J20 Region",
+    "team": "Njurunda SK J20",
+    "season": "2024/25",
+    "status": "elite_prospects_history",
+    "source": "https://www.eliteprospects.com/team/32259/njurunda-sk-j20/2024-2025",
+    "announcement": "https://www.instagram.com/reel/C-rk94sIeGI/",
+    "publish": true,
+    "media": [],
+    "note": {
+      "en": "EHA announced the move to Njurunda SK J20. The independent source documents the player’s connection to that team.",
+      "ru": "EHA сообщило о переходе в Njurunda SK J20. В независимом источнике есть запись об игроке и этой команде."
+    }
+  },
+  {
+    "player": "Marks Mezins",
+    "countryCode": "SE",
+    "league": "J20 Region",
+    "team": "Njurunda SK J20",
+    "season": "2024/25",
+    "status": "elite_prospects_history",
+    "source": "https://www.eliteprospects.com/team/32259/njurunda-sk-j20/2024-2025",
+    "announcement": "https://www.instagram.com/reel/C-iuBKFAugb/",
+    "publish": true,
+    "media": [],
+    "note": {
+      "en": "EHA announced the move to Njurunda SK J20. The independent source documents the player’s connection to that team.",
+      "ru": "EHA сообщило о переходе в Njurunda SK J20. В независимом источнике есть запись об игроке и этой команде."
+    }
+  },
+  {
+    "player": "Dmitri Stepanov",
+    "countryCode": "US",
+    "league": "",
+    "team": "Seattle Totems",
+    "season": null,
+    "status": "pending",
+    "source": "https://www.instagram.com/reel/C8UbUQIozdJ/",
+    "announcement": "https://www.instagram.com/reel/C8UbUQIozdJ/",
+    "publish": true,
+    "media": [],
+    "note": {
+      "en": "EHA announced the move to Seattle Totems on Instagram. Independent confirmation of this specific move is pending.",
+      "ru": "EHA сообщило о переходе в Seattle Totems в Instagram. Независимого подтверждения именно этого перехода пока нет."
+    }
+  },
+  {
+    "player": "Daniil Maryenko",
+    "countryCode": "US",
+    "league": "",
+    "team": "Potomac Patriots",
+    "season": null,
+    "status": "pending",
+    "source": "https://www.instagram.com/p/C6j8NFnIRTP/",
+    "announcement": "https://www.instagram.com/p/C6j8NFnIRTP/",
+    "publish": true,
+    "media": [],
+    "note": {
+      "en": "EHA announced the move to Potomac Patriots on Instagram. Independent confirmation of this specific move is pending.",
+      "ru": "EHA сообщило о переходе в Potomac Patriots в Instagram. Независимого подтверждения именно этого перехода пока нет."
+    }
+  },
+  {
+    "player": "Matej Hronsky",
+    "countryCode": "SE",
+    "league": "J18 Div.1",
+    "team": "Nyköpings SK J18",
+    "season": "2023/24",
+    "status": "elite_prospects_history",
+    "source": "https://www.eliteprospects.com/team/1449/nykopings-sk-u18/stats/all-time-season?tab=goalies",
+    "announcement": "https://www.instagram.com/p/CylEniQIIiP/",
+    "publish": true,
+    "media": [],
+    "note": {
+      "en": "EHA announced the move to Nyköpings SK J18. The independent source documents the player’s connection to that team.",
+      "ru": "EHA сообщило о переходе в Nyköpings SK J18. В независимом источнике есть запись об игроке и этой команде."
+    }
+  },
+  {
+    "player": "Janis Brakss",
+    "countryCode": "NL",
+    "league": "Netherlands2",
+    "team": "Dordrecht Lions",
+    "season": "2023/24",
+    "status": "elite_prospects_history",
+    "source": "https://www.eliteprospects.com/player/43438/janis-brakss",
+    "announcement": "https://www.instagram.com/p/CxK9erKIWT_/",
+    "publish": true,
+    "media": [],
+    "note": {
+      "en": "EHA announced the move to Dordrecht Lions. The independent source documents the player’s connection to that team.",
+      "ru": "EHA сообщило о переходе в Dordrecht Lions. В независимом источнике есть запись об игроке и этой команде."
+    }
+  },
+  {
+    "player": "Artyom Anosov",
+    "countryCode": "BE",
+    "league": "BeNeLiga",
+    "team": "Golden Sharks Mechelen",
+    "season": "2023/24",
+    "status": "elite_prospects_history",
+    "source": "https://www.eliteprospects.com/player/435266/artyom-anosov",
+    "announcement": "https://www.instagram.com/p/Ct7cyrMNCkk/",
+    "publish": true,
+    "media": [],
+    "note": {
+      "en": "EHA announced the move to Golden Sharks Mechelen. The independent source documents the player’s connection to that team.",
+      "ru": "EHA сообщило о переходе в Golden Sharks Mechelen. В независимом источнике есть запись об игроке и этой команде."
+    }
+  },
+  {
+    "player": "Rasmus Koskinen",
+    "countryCode": "NO",
+    "league": "",
+    "team": "Narvik Hockey (Arctic Eagles)",
+    "season": "2023/24",
+    "status": "elite_prospects_history",
+    "source": "https://www.eliteprospects.com/team/8229/narvik-hockey/2023-2024",
+    "announcement": "https://www.instagram.com/p/CtZZ1wKIkVB/",
+    "publish": true,
+    "media": [],
+    "note": {
+      "en": "EHA announced the move to Narvik Hockey (Arctic Eagles). The independent source documents the player’s connection to that team.",
+      "ru": "EHA сообщило о переходе в Narvik Hockey (Arctic Eagles). В независимом источнике есть запись об игроке и этой команде."
+    }
+  },
+  {
+    "player": "Kacper Rocki",
+    "countryCode": "SE",
+    "league": "Division 2",
+    "team": "Sudrets HC",
+    "season": "2023/24",
+    "status": "elite_prospects_history",
+    "source": "https://www.eliteprospects.com/player/778512/kacper-rocki",
+    "announcement": "https://www.instagram.com/p/Cso0zy7ALbn/",
+    "publish": true,
+    "media": [],
+    "note": {
+      "en": "EHA announced the move to Sudrets HC. The independent source documents the player’s connection to that team.",
+      "ru": "EHA сообщило о переходе в Sudrets HC. В независимом источнике есть запись об игроке и этой команде."
+    }
+  },
+  {
+    "player": "Ivan Rybchik",
+    "countryCode": "HU",
+    "league": "Erste Liga",
+    "team": "Dunaújvárosi Acélbikák",
+    "season": "2021/22",
+    "status": "elite_prospects_history",
+    "source": "https://www.eliteprospects.com/transfer/2021/10/27/ivan-rybchik-in-a-confirmed-transaction-to-dunaujvarosi-acelbikak/468246",
+    "announcement": "https://www.instagram.com/p/CWRPLUdgcrM/",
+    "publish": true,
+    "media": [],
+    "note": {
+      "en": "EHA announced the move to Dunaújvárosi Acélbikák. The independent source documents the player’s connection to that team.",
+      "ru": "EHA сообщило о переходе в Dunaújvárosi Acélbikák. В независимом источнике есть запись об игроке и этой команде."
     }
   }
 ];
