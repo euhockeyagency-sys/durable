@@ -50,3 +50,18 @@ Used in `#visa-work` of `guides/hockey-in-slovakia` and `ru/guides/hokkej-v-slov
 - Category B limits and the 11 January 2027 deadline: FISG NOFA 2026/27, carried over from the check of 2 October 2026.
 - Alps Hockey League pay EUR 15,000-45,000: EHA estimate already published on the salary guide. No IHL pay figure found.
 - Regions were assigned from club home towns. The number of IHL Division 1 teams is not stated: sources differ.
+
+## United Kingdom, checked 17 December 2026
+
+- **DIRECT**: IHUK In-House Rules 2026/27 (englandicehockey.com, revision of 25 July 2026), appendix 2: NIHL National up to 5 non-British-trained players per game, NIHL 1 and 2 up to 2. British-trained: under UK jurisdiction at least 16 consecutive months after the 6th and before the 18th birthday, or currently registered U18, or capped by GB in IIHF junior events after 2010 (the last two are left out of the page for brevity).
+- **PRESS**: the limit rose from 4 to 5 (bannersonthewall.wordpress.com). NIHL National: 11 clubs (England Ice Hockey, September 2026; Elite Prospects list).
+- **DIRECT**: NIHL 1 and 2 rules of competition: regular season 5 September 2026 - 21 March 2027.
+- **SECONDARY**: EIHL pay: playhockeyineurope.com 15,000-70,000 EUR; eurocaphockey.com average 42,000 EUR (mixes net pay for imports with gross for domestic players). No NIHL figure found.
+
+## Finland, checked 17 December 2026
+
+- **PRESS (search extract)**: Yle, May 2026: nine Mestis teams; the seven best get a place in the Liiga-run system in 2027/28; Liiga 17 teams in 2026/27, then 14 + 10. Liiga's own release of 28 November 2025 confirms 14 + 10 with direct promotion and relegation.
+- **PRESS**: Liiga player budgets 2026/27: 50.9 million EUR for 17 clubs, gross, club reports (Helsingin Sanomat via kiekkoanalyysi.com; liiga.fi extract says over 50 million). Average of about 97,000 = total divided by 526 listed players (eurocaphockey.com); a calculation, not a survey.
+- **PRESS, read**: tutka.pro, 1 October 2026: TUTO captain Samu Markkula estimates the Mestis average at 10,000-15,000 EUR a season, about 20,000 for an experienced player; TUTO player budget about 325,000 EUR. Gross or net not stated.
+- **PRESS (search extract)**: apu.fi, July 2026: Mestis pay is spread over eight months, August to March. Older figures (Yle 2013: 8,000 EUR a season; MTV 2024: about 1,000 EUR a month) are consistent.
+- The EHA salary guide shows Mestis 10,000-30,000 EUR as the high end of a third-party range; the two do not conflict.

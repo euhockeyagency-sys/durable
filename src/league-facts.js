@@ -12,14 +12,13 @@
 
 const FACTS = {
   "/leagues/finland-mestis": {
-    season: "2025/26",
-    regularGames: 49,
-    verified: { en: "1 August 2026", ru: "1 августа 2026" },
+    season: "2026/27",
+    regularGames: 48,
+    verified: { en: "17 December 2026", ru: "17 декабря 2026" },
     clubs: [
       { name: "Hermes", city: { en: "Kokkola", ru: "Коккола" }, arena: "Kokkolan jäähalli", capacity: 4200 },
       { name: "IPK", city: { en: "Iisalmi", ru: "Ийсалми" }, arena: "Kankaan jäähalli", capacity: 1380 },
-      { name: "Jokerit", city: { en: "Helsinki", ru: "Хельсинки" }, arena: "Helsinki Ice Hall", capacity: 8200 },
-      { name: "JoKP", city: { en: "Joensuu", ru: "Йоэнсу" }, arena: "Mehtimäki Ice Hall", capacity: 4800 },
+      { name: "Kiekko-Pojat (JoKP)", city: { en: "Joensuu", ru: "Йоэнсу" }, arena: "Mehtimäki Ice Hall", capacity: 4800 },
       { name: "Ketterä", city: { en: "Imatra", ru: "Иматра" }, arena: "Imatra Spa Areena", capacity: 1300 },
       { name: "KeuPa HT", city: { en: "Keuruu", ru: "Кеуруу" }, arena: "Keuruun jäähalli", capacity: 1100 },
       { name: "Kiekko-Vantaa", city: { en: "Vantaa", ru: "Вантаа" }, arena: "Trio Areena", capacity: 3700 },
@@ -28,8 +27,8 @@ const FACTS = {
       { name: "TUTO Hockey", city: { en: "Turku", ru: "Турку" }, arena: "Rajupaja Areena", capacity: 3000 }
     ],
     sources: [
-      { label: "Elite Prospects — Mestis 2025/26", url: "https://www.eliteprospects.com/league/mestis/2025-2026" },
-      { label: { en: "Wikipedia — 2025–26 Mestis season", ru: "Wikipedia — сезон Mestis 2025/26" }, url: "https://en.wikipedia.org/wiki/2025%E2%80%9326_Mestis_season" }
+      { label: { en: "Yle, 21 May 2026: the nine Mestis teams of 2026/27", ru: "Yle, 21 мая 2026: девять команд Mestis сезона 2026/27" }, url: "https://yle.fi/a/74-20227220" },
+      { label: "Elite Prospects — Mestis", url: "https://www.eliteprospects.com/league/mestis" }
     ]
   },
 

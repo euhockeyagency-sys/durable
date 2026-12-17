@@ -2075,14 +2075,14 @@ const PROFILES = [
     paths: { en: "/leagues/finland-mestis", ru: "/ligi/finlyandiya-mestis" },
     guide: { en: "/guides/hockey-in-finland", ru: "/guides/hokkej-v-finlyandii" },
     season: "2026/27",
-    checkedAt: "2026-11-18",
+    checkedAt: "2026-12-17",
     question: {
       en: "Can an import play in Mestis, and what does Mestis pay?",
       ru: "Может ли легионер играть в Mestis и сколько там платят?"
     },
     answer: {
-      en: "Mestis publishes no foreign-player quota for 2026/27: its roster rules limit Liiga loan players (at most two per game, plus two U19–U20 skaters born 2007–2008) and require at least 20 own contracted players at the start of the season. So an import's chances depend on the club's need, not a quota. There is no official salary scale and EHA has no reliable sample; the only fixed number is immigration: a non-EU athlete needs a gross sports salary of at least €1,149 a month in 2026 for the Finnish athlete permit.",
-      ru: "Квоты иностранцев на 2026/27 Mestis не публикует: правила составов ограничивают игроков в аренде из Liiga (не больше двух на матч плюс двое U19–U20 2007–2008 годов рождения) и требуют не меньше 20 собственных игроков по контракту на старте сезона. Поэтому шансы легионера зависят от потребности клуба, а не от квоты. Официальной шкалы зарплат нет, надёжной выборки у EHA тоже; единственная твёрдая цифра — миграционная: для финского разрешения спортсмена игроку не из ЕС нужна спортивная зарплата не меньше 1 149 евро брутто в месяц в 2026 году."
+      en: "Mestis publishes no foreign-player quota for 2026/27: its roster rules limit Liiga loan players (at most two per game, plus two U19–U20 skaters born 2007–2008) and require at least 20 own contracted players at the start of the season. So an import's chances depend on the club's need, not a quota. There is no official salary scale; unofficial figures are given above. One number is fixed, and it comes from immigration rules: a non-EU athlete needs a gross sports salary of at least €1,149 a month in 2026 for the Finnish athlete permit.",
+      ru: "Квоты иностранцев на 2026/27 Mestis не публикует: правила составов ограничивают игроков в аренде из Liiga (не больше двух на матч плюс двое U19–U20 2007–2008 годов рождения) и требуют не меньше 20 собственных игроков по контракту на старте сезона. Поэтому шансы легионера зависят от потребности клуба, а не от квоты. Официальной шкалы зарплат нет, неофициальные цифры есть выше. Твёрдая цифра одна, и она миграционная: для финского разрешения спортсмена игроку не из ЕС нужна спортивная зарплата не меньше 1 149 евро брутто в месяц в 2026 году."
     },
     fitFor: {
       en: "It fits a player who wants a professional environment and real minutes one level below Liiga: a strong junior graduate, a player from a European third level, or an import ready for a defined role. For a North American player, think strong junior A, NCAA Division III or SPHL/FPHL level with a clear role, and expect clubs to compare carefully with Finnish players and Liiga loans.",
@@ -2162,10 +2162,10 @@ const PROFILES = [
       { kind: "guide", label: { en: "Main roster building (EHA guide, not a rule)", ru: "Основное комплектование (ориентир EHA, не правило)" }, dates: { en: "April to August", ru: "С апреля по август" }, ref: null, source: null }
     ],
     money: {
-      status: "no_sample",
+      status: "third_party",
       summary: {
-        en: "Mestis publishes no salary scale, and EHA has no reliable sample or third-party range for it, so we do not quote an average. The only official figure is Migri's €1,149 gross monthly minimum for a non-EU athlete permit (2026). Compare offers on guaranteed income minus every cost you pay yourself.",
-        ru: "Mestis не публикует шкалу зарплат, а у EHA нет ни надёжной выборки, ни стороннего диапазона, поэтому среднюю цифру мы не называем. Единственная официальная цифра — минимум Migri 1 149 евро брутто в месяц для разрешения спортсмена не из ЕС (2026). Сравнивайте предложения по гарантированному доходу за вычетом всех расходов, которые вы оплачиваете сами."
+        en: "Mestis publishes no salary scale, and the figures above are unofficial: they come from interviews, not from EHA data. The only official figure is Migri's €1,149 gross monthly minimum for a non-EU athlete permit (2026). Compare offers on guaranteed income minus every cost you pay yourself.",
+        ru: "Mestis не публикует шкалу зарплат, а цифры выше неофициальные: они из интервью, это не данные EHA. Единственная официальная цифра — минимум Migri 1 149 евро брутто в месяц для разрешения спортсмена не из ЕС (2026). Сравнивайте предложения по гарантированному доходу за вычетом всех расходов, которые вы оплачиваете сами."
       },
       examples: []
     },
@@ -2192,13 +2192,13 @@ const PROFILES = [
       ru: ["Квота иностранцев не публикуется; клубы закрывают потребности при 20 своих игроках и арендах из Liiga.", "Разрешение спортсмена не из ЕС: от 1 149 евро брутто в месяц (2026)."]
     },
     faq: [
-      { q: { en: "What is the Mestis salary?", ru: "Какая зарплата в Mestis?" }, a: { en: "There is no official scale and EHA has no reliable sample, so we do not quote a number. A non-EU player needs at least €1,149 gross a month for the Finnish athlete permit (2026).", ru: "Официальной шкалы нет, надёжной выборки у EHA тоже, поэтому цифру мы не называем. Игроку не из ЕС для финского разрешения спортсмена нужно не меньше 1 149 евро брутто в месяц (2026)." } },
+      { q: { en: "What is the Mestis salary?", ru: "Какая зарплата в Mestis?" }, a: { en: "There is no official figure. In October 2026 a team captain put the average at about €10,000–15,000 a season, and about €20,000 as high pay. A non-EU player needs at least €1,149 gross a month for the Finnish athlete permit (2026).", ru: "Официальной цифры нет. В октябре 2026 года капитан одной из команд оценил среднюю зарплату в 10 000–15 000 евро за сезон, а около 20 000 считается высокой. Игроку не из ЕС для финского разрешения спортсмена нужно не меньше 1 149 евро брутто в месяц (2026)." } },
       { q: { en: "Is there an import limit in Mestis?", ru: "Есть ли лимит легионеров в Mestis?" }, a: { en: "The 2026/27 roster rules publish none; they limit Liiga loan players instead (two per game plus two U19–U20).", ru: "Правила составов 2026/27 его не публикуют; вместо этого ограничены аренды из Liiga (двое на матч плюс двое U19–U20)." } },
       { q: { en: "How many teams play in Mestis in 2026/27?", ru: "Сколько команд в Mestis в 2026/27?" }, a: { en: "Nine, with 48 regular-season games each from 11 September 2026 to 13 March 2027.", ru: "Девять, по 48 матчей регулярного чемпионата с 11 сентября 2026 по 13 марта 2027." } }
     ],
     missing: {
-      en: ["A salary sample or reliable range.", "A Mestis registration deadline for 2026/27."],
-      ru: ["Выборка или надёжный диапазон зарплат.", "Срок регистрации игроков Mestis на 2026/27."]
+      en: ["Official salary data: only figures from interviews are available.", "A Mestis registration deadline for 2026/27."],
+      ru: ["Официальные данные о зарплатах: есть только цифры из интервью.", "Срок регистрации игроков Mestis на 2026/27."]
     },
     sources: ["mestisRoster", "mestisFormat", "mestisSchedule", "migriAthlete", "iihfTransfer2026"]
   },
@@ -2219,7 +2219,7 @@ const PROFILES = [
     paths: { en: "/leagues/uk-eihl", ru: "/ligi/velikobritaniya-eihl" },
     guide: { en: "/guides/hockey-in-united-kingdom", ru: "/guides/hokkej-v-velikobritanii" },
     season: "2026/27",
-    checkedAt: "2026-11-18",
+    checkedAt: "2026-12-17",
     question: {
       en: "What are the EIHL import rules for 2026/27?",
       ru: "Какие правила для легионеров в EIHL в 2026/27?"
@@ -2309,10 +2309,10 @@ const PROFILES = [
       { kind: "guide", label: { en: "Main roster building (EHA guide, not a rule)", ru: "Основное комплектование (ориентир EHA, не правило)" }, dates: { en: "March to August; visa time must be added before the first game", ru: "С марта по август; до первого матча нужно учесть время на визу" }, ref: null, source: null }
     ],
     money: {
-      status: "no_sample",
+      status: "third_party",
       summary: {
-        en: "The EIHL publishes no salary scale and EHA has no reliable sample or third-party range for it, so we do not quote a number. Ask whether pay is weekly or monthly, gross or net of UK tax, and whether housing, a car and flights are included — and who pays the visa costs.",
-        ru: "EIHL не публикует шкалу зарплат, а у EHA нет ни надёжной выборки, ни стороннего диапазона, поэтому цифру мы не называем. Уточняйте, платят понедельно или помесячно, брутто или нетто после британских налогов, входят ли жильё, машина и перелёты и кто оплачивает визу."
+        en: "The EIHL publishes no salary scale and EHA has no data of its own. Outside estimates run from about €15,000 to €70,000 a season. Ask whether pay is weekly or monthly, gross or net of UK tax, and whether housing, a car and flights are included — and who pays the visa costs.",
+        ru: "EIHL не публикует шкалу зарплат, а у EHA нет своих данных. Внешние оценки — примерно от 15 000 до 70 000 евро за сезон. Уточняйте, платят понедельно или помесячно, брутто или нетто после британских налогов, входят ли жильё, машина и перелёты и кто оплачивает визу."
       },
       examples: []
     },
@@ -2344,8 +2344,8 @@ const PROFILES = [
       { q: { en: "When does the 2026/27 EIHL season run?", ru: "Когда идёт сезон EIHL 2026/27?" }, a: { en: "It opened on 12 September 2026; league games run from 20 September 2026 to 4 April 2027, 54 per club.", ru: "Старт 12 сентября 2026; матчи лиги — с 20 сентября 2026 по 4 апреля 2027, по 54 на клуб." } }
     ],
     missing: {
-      en: ["The league's own 2026/27 roster regulations text and its definition of “homegrown”.", "A salary sample or reliable range.", "An EIHL registration deadline for 2026/27."],
-      ru: ["Собственный текст правил составов лиги на 2026/27 и её определение «homegrown».", "Выборка или надёжный диапазон зарплат.", "Срок регистрации игроков EIHL на 2026/27."]
+      en: ["The league's own 2026/27 roster regulations text and its definition of “homegrown”.", "Official salary data: only outside estimates are available.", "An EIHL registration deadline for 2026/27."],
+      ru: ["Собственный текст правил составов лиги на 2026/27 и её определение «homegrown».", "Официальные данные о зарплатах: есть только внешние оценки.", "Срок регистрации игроков EIHL на 2026/27."]
     },
     sources: ["phnEihl2627", "eihlOpeningRosters", "eihlRules2526", "eihlSeason", "ukSportsVisa", "iihfTransfer2026"]
   }

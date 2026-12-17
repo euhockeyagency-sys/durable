@@ -37,7 +37,7 @@ window.EHA_LEAGUES = {
       "note": "Второй дивизион, профессиональный",
       "imports": "2026/27: квота иностранцев не публикуется; на матч не больше 2 игроков в аренде из Liiga плюс 2 U19–U20; не меньше 20 своих игроков по контракту.",
       "review": {
-        "reviewedAt": "2026-11-18",
+        "reviewedAt": "2026-12-17",
         "season": "2026/27",
         "scope": "Mestis roster rules 2026/27 (league news 22 April 2026)",
         "status": "partial",
@@ -783,7 +783,7 @@ window.EHA_LEAGUES = {
       "note": "Высший дивизион, много иностранцев",
       "imports": "2026/27 (по пресс-релизу): до 15 non-homegrown на матч, 20 за сезон и 18 одновременно; нужен британский вратарь; иностранцам — британская виза.",
       "review": {
-        "reviewedAt": "2026-11-18",
+        "reviewedAt": "2026-12-17",
         "season": "2026/27",
         "scope": "League release on 2026/27 roster regulations via trade press; opening rosters (league)",
         "status": "partial",

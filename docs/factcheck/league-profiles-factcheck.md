@@ -121,3 +121,7 @@ EIHL (`uk-eihl`): 2026/27 roster limits (15 non-homegrown per 18+2 gameday roste
 - **PRESS**: average CHF 215,000 for 524 people employed in the National League (SonntagsZeitung via swisshockeynews.ch, December 2020). Gross or net not stated; "people employed" may include non-players.
 - **SECONDARY, weak**: eurocaphockey.com 2026/27: 14 clubs, 417 players, EUR 110,496,500, average EUR 265k. The league average matches the total, but several club averages do not match club payroll divided by roster, so club figures are not used.
 - **PRESS**: salary cap. swisshabs.ch, 8 November 2025 (citing La Liberté): in June 2025 the National Council rejected the competition-law exemption. No cap in force found; the page says "we found none".
+
+## Mestis and EIHL pay, checked 17 December 2026
+
+Sources and limits are in `country-pages-factcheck.md` (sections Finland and United Kingdom). The Mestis club table in `src/league-facts.js` now shows 2026/27: Jokerit moved to Liiga. Arena data carried over from 1 August 2026.

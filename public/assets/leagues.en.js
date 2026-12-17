@@ -37,7 +37,7 @@ window.EHA_LEAGUES = {
       "note": "Second division, professional",
       "imports": "2026/27: no published foreign-player quota; per game at most 2 Liiga loan skaters plus 2 U19–U20; at least 20 own contracted players.",
       "review": {
-        "reviewedAt": "2026-11-18",
+        "reviewedAt": "2026-12-17",
         "season": "2026/27",
         "scope": "Mestis roster rules 2026/27 (league news 22 April 2026)",
         "status": "partial",
@@ -783,7 +783,7 @@ window.EHA_LEAGUES = {
       "note": "Top division, many foreigners",
       "imports": "2026/27 (per press release): up to 15 non-homegrown per game, 20 per season and 18 at one time; a British goaltender required; non-UK players need a UK visa.",
       "review": {
-        "reviewedAt": "2026-11-18",
+        "reviewedAt": "2026-12-17",
         "season": "2026/27",
         "scope": "League release on 2026/27 roster regulations via trade press; opening rosters (league)",
         "status": "partial",
