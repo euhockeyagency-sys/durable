@@ -53,3 +53,11 @@ test("Growth Hub tracker loads only after consent and gets no applicant data", a
   for (const call of js.matchAll(/hubTrack\(([^)]*)\)/g)) assert.equal(call[1], "'form_submit'");
   assert.match(res.headers["content-security-policy"], /connect-src [^;]*https:\/\/hub\.5\.231\.31\.3\.sslip\.io/);
 });
+
+test("CSP lets Metrika report through mc.yandex.com, the host it uses outside Russia", async () => {
+  const res = await request(app).get("/").set("Host", "eha.test").expect(200);
+  for (const name of ["script-src", "img-src", "connect-src", "frame-src"]) {
+    const directive = res.headers["content-security-policy"].split("; ").find((d) => d.startsWith(`${name} `));
+    assert.ok(directive.split(" ").includes("https://mc.yandex.com"), name);
+  }
+});
