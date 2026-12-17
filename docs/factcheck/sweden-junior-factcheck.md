@@ -23,3 +23,9 @@ Checked 3 August 2026 against official sources. This is an editorial record, not
 ## Publication note
 
 The public pages should retain the disclaimer to verify the current season with SIF, IIHF, the club, the relevant authority and the consulate. Do not present housing arrangements, admission, visa eligibility or a club invitation as guaranteed.
+
+## J18 page, checked 17 December 2026
+
+- **DIRECT**: swehockey.se, U18 Nationell: 24 teams, two groups, 22 rounds, six teams per region, top seven to the playoffs, bottom five to U18 Regional. Birth year 2009 and dates 15 December 2026 - 14 March 2027 carried over from the check of 19 October 2026.
+- U18 Nationell Norra 2026/27, 12 teams: Bjorkloven team page (svenskalag.se), read 17 December 2026. Sodra: only the six Region Syd qualifiers are named (final autumn table on hockeytabeller.se); no full 2026/27 list was found.
+- **DIRECT**: J18 fees 2026/27 on club websites: Malmo Redhawks 7,200; Dio GoIF 6,000; Kils AIK 2,750; Lindlovens IF 13,000; Viggbyholms IK 13,000 + 3,700 coach fee (not final). Examples, not an average. Other clubs seen: MB Hockey 9,900, Lions Stromstad 2,600 in total, IFK Tumba 15,500 (2025/26).

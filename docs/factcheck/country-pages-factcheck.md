@@ -65,3 +65,15 @@ Used in `#visa-work` of `guides/hockey-in-slovakia` and `ru/guides/hokkej-v-slov
 - **PRESS, read**: tutka.pro, 1 October 2026: TUTO captain Samu Markkula estimates the Mestis average at 10,000-15,000 EUR a season, about 20,000 for an experienced player; TUTO player budget about 325,000 EUR. Gross or net not stated.
 - **PRESS (search extract)**: apu.fi, July 2026: Mestis pay is spread over eight months, August to March. Older figures (Yle 2013: 8,000 EUR a season; MTV 2024: about 1,000 EUR a month) are consistent.
 - The EHA salary guide shows Mestis 10,000-30,000 EUR as the high end of a third-party range; the two do not conflict.
+
+## Poland, checked 17 December 2026
+
+- Roster rule (at least 10 Polish/Karta Polaka players incl. one goaltender, 22 max, two players born 2003-2010), 1 Liga 55% rule and the transfer window: official PZHL regulations, carried over from `league-profiles-factcheck.md`. The page no longer mentions an unconfirmed "limit of ten imports": it contradicted the regulation table on the same page.
+- **PRESS**: ten teams, season dates, fifth round 24 January - 21 February, quarterfinals from 26 February, end by 10 April (radio90.pl, polskihokej.eu, hokej.net, August 2026). 1 Liga field: hokej.net, 10 August 2026; UHT Sabers withdrew on 12 August (PZHL regulation).
+- **PRESS, read in Chrome**: hokej.net, July 2026: THL contracts 20,000-35,000 EUR for solid Polish players and imports, 40,000-75,000 for the top; season 2025/26, from agents and coaches; tax not stated. Same article: Mestis standard 10,000-25,000, best players and imports 35,000-55,000 (added to the Mestis and Finland pages).
+
+## Latvia, checked 17 December 2026
+
+- **DIRECT**: LHF OHL regulations 2026/27: four rounds (32 games), top six to the playoffs, at most 7 foreign players, citizens of Latvia, Lithuania, Estonia and Ukraine not counted, 30-player roster fixed on 1 February 2027.
+- **PRESS**: nine teams, six based in Latvia (sportacentrs.com, 11 August 2026). Mogo/RSU champion three years in a row (LHF).
+- **PRESS, weak**: sportazinas.com, 16 September 2026, quoting journalist Janis Matulis: about 3,500 a month net for the very best players, currency unclear, about 2,000 to keep one; he had seen no contracts.
