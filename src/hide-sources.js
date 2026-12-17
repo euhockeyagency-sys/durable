@@ -8,6 +8,21 @@
 
 const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
 const KEEP_HOSTS = /(^|\.)(eurohockeyagency\.com|eurohockeyagency\.ru|instagram\.com|facebook\.com|wa\.me|whatsapp\.com|t\.me|telegram\.me|linkedin\.com|youtube\.com|youtu\.be|vimeo\.com|eliteprospects\.com)$/i;
+// Visa and transfer guides keep links to the authorities, the IIHF and national
+// federations (owner decision 17.12.2026); media and other sites stay hidden.
+const AUTHORITY_PAGES = new RegExp(`^/guides/(${[
+  "documents-for-junior-and-senior-hockey-players", "dokumenty-dlya-yuniora-i-vzroslogo-hokkeista",
+  "eu-vs-non-eu-passport-in-hockey", "pasport-es-i-non-eu-v-hokkee",
+  "hockey-transfer-windows", "transfernye-okna-v-hokkee",
+  "hockey-visas-and-transfers", "dokumenty-i-transfery-v-hokkee",
+  "iihf-international-transfer", "mezhdunarodnyj-transfer-iihf",
+  "travelling-for-a-hockey-tryout", "poezdka-na-prosmotr-v-hokkejnyj-klub",
+  "work-visa-for-hockey-player", "rabochaya-viza-dlya-hokkeista",
+  "after-mhl-and-nmhl-to-europe-options-for-russian-and-belarusian-players", "posle-mhl-i-nmhl-v-evropu-varianty-dlya-igrokov-iz-rossii-i-belarusi",
+  "transfer-calendar-2026-27", "kalendar-transfernyh-okon-2026-27",
+  "documents-and-iihf-transfer-for-a-minor-hockey-player", "dokumenty-nesovershennoletnego-hokkeista-i-transfer-iihf"
+].join("|")})$`);
+const AUTHORITY_HOSTS = /(^|\.)(europa\.eu|iihf\.com|swehockey\.se|migrationsverket\.se|swedenabroad\.se|ceskyhokej\.cz|czehockey\.cz|eishockey\.at|sihf\.ch|admin\.ch|um\.fi|migri\.fi|finhockey\.fi|eduskunta\.fi|bin\.yhdistysavain\.fi|pmlp\.gov\.lv|likumi\.lv|lhf\.lv|sejm\.gov\.pl|gov\.pl|mzv\.gov\.cz|gov\.cz|egov\.kz|oesterreich\.gv\.at|migration\.gv\.at|canada\.ca|bamf\.de|make-it-in-germany\.com|bund\.de|deb-online\.de|service-public\.(fr|gouv\.fr)|hockeyfrance\.com|gov\.uk|icehockeyuk\.co\.uk|englandicehockey\.com|hockeyslovakia\.sk|minv\.sk|migrelat\.lt|hockey\.lt|pzhl\.org\.pl|alps\.hockey|del-2\.org|fisg\.it|nationalleague\.ch|cdn\.sportigio\.com)$/i;
 const SKIP_PAGES = /^\/(privacy|politika[^/]*|terms[^/]*|usloviya[^/]*)$/;
 
 const SOURCE_WORD = /\bsources?\b|\bsourced\b|\breference points\b|источник|quellen?\b|lähte|zdroj|käll/i;
@@ -51,10 +66,10 @@ const elements = (n, tag, out = []) => { for (const k of n.kids || []) { if (!k.
 const hasMedia = (n) => [n, ...elements(n)].some((e) => ["img", "input", "button", "form", "table", "iframe", "video", "details"].includes(e.tag));
 const letters = (s) => s.replace(/&[a-z#\d]+;/gi, " ").replace(/[^\p{L}\p{N}]+/gu, "");
 
-function isSourceLink(a) {
+function isSourceLink(a, keepAuthorities = false) {
   const href = attr(a, "href");
   const m = /^https?:\/\/([^/:?#]+)/i.exec(href);
-  return Boolean(m) && !KEEP_HOSTS.test(m[1]);
+  return Boolean(m) && !KEEP_HOSTS.test(m[1]) && !(keepAuthorities && AUTHORITY_HOSTS.test(m[1]));
 }
 
 // "(", "· ", "; " and "Source:" left behind once the links are gone.
@@ -84,6 +99,7 @@ function hideSources(html, logicalPath = "") {
   if (a < 0 || b < a) return html;
   const root = parse(html.slice(a, b + 7));
   if (!root) return html;
+  const keep = AUTHORITY_PAGES.test(logicalPath);
 
   // 1. Table columns that hold only the source.
   for (const table of elements(root, "table")) {
@@ -93,13 +109,29 @@ function hideSources(html, logicalPath = "") {
     if (!head) continue;
     const drop = cells(head).map((c, i) => [c, i]).filter(([c]) => /^\s*(official |primary |официальный |первичный )?(sources?|источники?)(\s+(and|и)\s+(check(ed)? date|date|дата.*|проверка))?\s*$|^\s*(basis|основание)\s*$/i.test(textOf(c))).map(([, i]) => i);
     if (!drop.length || rows.some((tr) => cells(tr).some((c) => /colspan|rowspan/.test(c.open)))) continue;
+    if (keep && elements(table, "a").some((e) => isSourceLink(e) && !isSourceLink(e, true))) {
+      for (const tr of rows) for (const i of drop) {
+        const c = cells(tr)[i];
+        if (!c) continue;
+        const name = /[а-яё]/i.test(textOf(cells(head)[0])) ? "Официальная ссылка" : "Official link";
+        if (tr === head) c.kids = [{ text: name, raw: false, parent: c }];
+        else {
+          // Official links only, without leftovers of the hidden ones.
+          const links = elements(c, "a").filter((e) => !isSourceLink(e, true));
+          c.kids = links.flatMap((l, n) => [...(n ? [{ text: ", ", parent: c }] : []), Object.assign(l, { parent: c })]);
+          if (!links.length) c.kids = [{ text: "—", parent: c }];
+          c.open = c.open.replace(/data-label="[^"]*"/, `data-label="${name}"`);
+        }
+      }
+      continue;
+    }
     for (const tr of rows) { const cs = cells(tr); for (const i of drop) if (cs[i]) remove(cs[i]); }
   }
 
   // 2. Links. Link-only items and lines go completely; a link inside a
   // sentence becomes plain text.
   const touched = new Set();
-  for (const link of elements(root, "a").filter(isSourceLink)) {
+  for (const link of elements(root, "a").filter((e) => isSourceLink(e, keep))) {
     const label = textOf(link);
     const at = link.parent.kids.indexOf(link);
     const before = link.parent.kids.slice(0, at).map(textOf).join("");
@@ -151,11 +183,12 @@ function hideSources(html, logicalPath = "") {
     if (now === was && SOURCE_HEADING.test(was)) {
       const ru = /[а-яё]/i.test(was);
       const faq = elements(h.parent, "details").length > 0;
-      now = faq ? (ru ? "Вопросы и ответы" : "Questions and answers") : (ru ? "Важно знать" : "Good to know");
+      const official = keep && elements(h.parent, "a").some((e) => isSourceLink(e));
+      now = official ? (ru ? "Официальные ссылки" : "Official links") : faq ? (ru ? "Вопросы и ответы" : "Questions and answers") : (ru ? "Важно знать" : "Good to know");
     }
     h.kids[0].text = now;
   }
   return html.slice(0, a) + render(root) + html.slice(b + 7);
 }
 
-module.exports = { hideSources, parse, render };
+module.exports = { hideSources, AUTHORITY_PAGES, AUTHORITY_HOSTS };
