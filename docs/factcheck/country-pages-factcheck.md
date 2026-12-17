@@ -43,3 +43,10 @@ Used in `#visa-work` of `guides/hockey-in-slovakia` and `ru/guides/hokkej-v-slov
 | Lovell: цена одна для всех, сумма не указана | https://lovellacademy.org/admissions/tuition-merit/ | прочитана страница |
 | Bishop Kearney TDP: $13,900 (местная программа) | https://www.bkhs.org/athletics/training-and-development-program-for-hockey | выдержка поиска с сайта |
 | Palm Springs: старт 2025, Desert Christian Academy, цены не нашли | https://pshockey.com/program/ | выдержка поиска с сайта |
+
+## Italy, checked 17 December 2026
+
+- **DIRECT**: italia.hockey, 20 July 2026: Dobbiaco withdrew from the IHL 2026/27 (too few young players), so the league has 11 teams, not 12. Team list: alleghehockey.com (July 2026) minus Dobbiaco. Serie A clubs, Val Pusteria Junior moving up from IHL Division 1: italia.hockey, 3 June 2026.
+- Category B limits and the 11 January 2027 deadline: FISG NOFA 2026/27, carried over from the check of 2 October 2026.
+- Alps Hockey League pay EUR 15,000-45,000: EHA estimate already published on the salary guide. No IHL pay figure found.
+- Regions were assigned from club home towns. The number of IHL Division 1 teams is not stated: sources differ.

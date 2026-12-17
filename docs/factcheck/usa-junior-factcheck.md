@@ -31,3 +31,9 @@ Checked 10 August 2026 against official sources. This is an editorial record, no
 ## Publication note
 
 The page must lead with two cautions rather than presenting NCDC as a settled, fully mapped route: (1) USPHL's own announced restructuring for 2026/27 means the current-season format should be verified directly, not assumed from 2025/26 material, and the league's own leadership has publicly described junior hockey in the US as "largely ungoverned and unsupervised" — a direct quote worth using rather than softening; (2) the immigration/visa section could not be confirmed against primary USCIS/State Department pages in this check and must direct families to confirm directly with USCIS or immigration counsel rather than presenting F-1 or P-1A as a settled recommendation. Do not state an import-player cap, an NCAA eligibility rollout date, or a league-wide billet/education policy as confirmed — each was either unconfirmed or contradicted between sources during this check.
+
+## US junior comparison page, checked 17 December 2026
+
+- **DIRECT**: nahl.com story 42219, 26 March 2026: an exhibition or regular-season game for a non-sanctioned US junior league on or after 1 September makes a player ineligible for the NAHL for the rest of that League Year. Sanctioned: NAHL, USHL, NA3HL. The page lists no exceptions; one press report mentions an exemption for former Mountain Division teams (not confirmed, not on the page).
+- **SECONDARY, labelled as estimates**: NAHL billet USD 400-450 a month; NA3HL fee USD 8,000-12,000 and over 10,000 all-in; NCDC 3,000-6,000 all-in. No league publishes these prices.
+- Non-US player limits (USHL 6, NAHL 4, Tier III 4) and ages: USA Hockey, as on the junior age guide. No limit found for NCDC, EHL or USPHL Premier.

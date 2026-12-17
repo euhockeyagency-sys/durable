@@ -958,7 +958,7 @@ window.EHA_LEAGUES_SRC = {
         "en": "2026/27: 6 foreign players per game and 10 per club and season; dual citizens and “like a Swiss” not counted; foreign players' deadline 15 February 2027."
       },
       "review": {
-        "reviewedAt": "2026-11-18",
+        "reviewedAt": "2026-12-17",
         "season": "2026/27",
         "scope": "Weisungen Spielbetrieb NL 2026/27 sec. 1.3.1–1.3.4, 1.7",
         "status": "partial",

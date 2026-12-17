@@ -114,3 +114,10 @@ EIHL (`uk-eihl`): 2026/27 roster limits (15 non-homegrown per 18+2 gameday roste
 - **SECONDARY, read in full**: eurohockeyclubs.com/attendance, regular season 2025/26 averages for first and second tiers. Russian and Belarusian leagues are left out of the page table; the KHL average is 7,870.
 - **DIRECT (search extract)**: ceskyhokej.cz, Maxa liga 2026/27 art. 1.3: at most 3 foreign nationals per game; clubs Vsetin and Litomerice confirm the cut from six and the three-season exemption. The English Maxa liga page still said six and was corrected.
 - Import limits for AlpsHL, IHL Serie A, Optibet, Liga Nacional and Asia League in the directory were copied from the verified EHA league or country pages.
+
+## Swiss National League and Sky Swiss League, checked 17 December 2026
+
+- **DIRECT**: SIHF directive for the Sky Swiss League 2026/27 (sihf.ch, directives déroulement du championnat 26_27), sec. 1.3.1: SL quota free, 2 per game; NL/SL qualification 10/free, 4 per game; dual citizens and "assimilated Swiss" not counted, S status counted. Sec. 1.2: 10 teams.
+- **PRESS**: average CHF 215,000 for 524 people employed in the National League (SonntagsZeitung via swisshockeynews.ch, December 2020). Gross or net not stated; "people employed" may include non-players.
+- **SECONDARY, weak**: eurocaphockey.com 2026/27: 14 clubs, 417 players, EUR 110,496,500, average EUR 265k. The league average matches the total, but several club averages do not match club payroll divided by roster, so club figures are not used.
+- **PRESS**: salary cap. swisshabs.ch, 8 November 2025 (citing La Liberté): in June 2025 the National Council rejected the competition-law exemption. No cap in force found; the page says "we found none".

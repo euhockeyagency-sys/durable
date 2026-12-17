@@ -1605,16 +1605,16 @@ const PROFILES = [
       ru: "Сколько иностранцев может использовать команда Italian Hockey League?"
     },
     answer: {
-      en: "Italy works with player categories, not a simple passport count. In 2026/27 an Italian Hockey League team may use at most three Category B players, and only Category A players may play in goal. The published transfer and registration deadline is 11 January 2027. Twelve teams play; FISG decides each player's category before registration.",
-      ru: "В Италии работают категории игроков, а не простой подсчёт паспортов. В 2026/27 команда Italian Hockey League может использовать не больше трёх игроков категории B, а вратарями могут быть только игроки категории A. Опубликованный срок переходов и регистрации — 11 января 2027. Играют двенадцать команд; категорию каждого игрока до регистрации определяет FISG."
+      en: "Italy works with player categories, not a simple passport count. In 2026/27 an Italian Hockey League team may use at most three Category B players, and only Category A players may play in goal. The published transfer and registration deadline is 11 January 2027. Eleven teams play; FISG decides each player's category before registration.",
+      ru: "В Италии работают категории игроков, а не простой подсчёт паспортов. В 2026/27 команда Italian Hockey League может использовать не больше трёх игроков категории B, а вратарями могут быть только игроки категории A. Опубликованный срок переходов и регистрации — 11 января 2027. Играют одиннадцать команд; категорию каждого игрока до регистрации определяет FISG."
     },
     fitFor: {
       en: "It fits a player with Italian eligibility (Category A) looking for senior minutes, or an import strong enough to be one of only three Category B players. A foreign goaltender cannot play here unless he is Category A.",
       ru: "Лига подходит игроку с итальянским статусом (категория A), которому нужны взрослые минуты, или легионеру, достаточно сильному, чтобы быть одним из всего трёх игроков категории B. Иностранный вратарь здесь играть не может, если он не категории A."
     },
     position: {
-      en: "The Italian Hockey League is the national level below IHL Serie A (whose clubs also play in the Alps Hockey League). FISG lists 12 teams in 2026/27; the first phase starts on 19 September 2026, then teams split into Master and Qualification rounds, followed by an eight-team playoff.",
-      ru: "Italian Hockey League — национальный уровень ниже IHL Serie A (клубы которой играют ещё и в Alps Hockey League). В сезоне 2026/27 FISG указывает 12 команд; первая фаза начинается 19 сентября 2026, затем команды делятся на группы Master и Qualification, после — плей-офф восьми команд."
+      en: "The Italian Hockey League is the national level below IHL Serie A (whose clubs also play in the Alps Hockey League). Eleven teams play in 2026/27 after Dobbiaco withdrew in July; the first phase started on 19 September 2026, then teams split into Master and Qualification rounds, followed by an eight-team playoff.",
+      ru: "Italian Hockey League — национальный уровень ниже IHL Serie A (клубы которой играют ещё и в Alps Hockey League). В сезоне 2026/27 играют 11 команд: Доббьяко снялся в июле; первая фаза началась 19 сентября 2026, затем команды делятся на группы Master и Qualification, после — плей-офф восьми команд."
     },
     expectations: {
       en: [
@@ -1912,14 +1912,14 @@ const PROFILES = [
     paths: { en: "/leagues/switzerland-national-league", ru: "/ligi/shvejcariya-national-league" },
     guide: { en: "/guides/hockey-in-switzerland", ru: "/guides/hokkej-v-shvejcarii" },
     season: "2026/27",
-    checkedAt: "2026-11-18",
+    checkedAt: "2026-12-17",
     question: {
       en: "How many foreign players can a Swiss National League team use in 2026/27?",
       ru: "Сколько иностранцев может использовать команда Swiss National League в 2026/27?"
     },
     answer: {
-      en: `Six per game and ten per club over the season (four per game in the NL/SL qualification), according to the National League's 2026/27 game-operations directive. Dual citizens and players with “like a Swiss” (Wie Schweizer) status do not count; players with S status do. Club changes for foreign players close on ${CH("foreign", "en", { time: false })} at 24:00, and international transfers must be approved in the IIHF system by then. There is no official salary scale and EHA has no reliable sample for this league.`,
-      ru: `Шесть на матч и десять на клуб за сезон (четыре на матч в квалификации NL/SL) — по директиве National League на сезон 2026/27. Игроки с двойным гражданством и со статусом «как швейцарец» (Wie Schweizer) не считаются; игроки со статусом S — считаются. Переходы иностранцев закрываются ${CH("foreign", "ru", { time: false })} года в 24:00, и международный трансфер должен быть одобрен в системе IIHF к этому сроку. Официальной шкалы зарплат нет, надёжной выборки по этой лиге у EHA тоже.`
+      en: `Six per game and ten per club over the season (four per game in the NL/SL qualification), according to the National League's 2026/27 game-operations directive. Dual citizens and players with “like a Swiss” (Wie Schweizer) status do not count; players with S status do. Club changes for foreign players close on ${CH("foreign", "en", { time: false })} at 24:00, and international transfers must be approved in the IIHF system by then. There is no official salary scale; unofficial estimates of average pay are given above.`,
+      ru: `Шесть на матч и десять на клуб за сезон (четыре на матч в квалификации NL/SL) — по директиве National League на сезон 2026/27. Игроки с двойным гражданством и со статусом «как швейцарец» (Wie Schweizer) не считаются; игроки со статусом S — считаются. Переходы иностранцев закрываются ${CH("foreign", "ru", { time: false })} года в 24:00, и международный трансфер должен быть одобрен в системе IIHF к этому сроку. Официальной шкалы зарплат нет; неофициальные средние цифры есть выше на странице.`
     },
     fitFor: {
       en: "It fits an established professional who would be one of a club's six best imports: a proven top-league or AHL scorer, a top-pair defender or a starting goaltender. With six places per game, Swiss clubs rarely sign imports for depth; for most players the realistic first step in Switzerland is the Sky Swiss League or another strong league.",
@@ -2017,10 +2017,10 @@ const PROFILES = [
       { kind: "guide", label: { en: "Main roster building (EHA guide, not a rule)", ru: "Основное комплектование (ориентир EHA, не правило)" }, dates: { en: "Often a season ahead for top imports; in-season moves mostly replace injured imports", ru: "Для лучших легионеров часто за сезон вперёд; по ходу сезона в основном заменяют травмированных" }, ref: null, source: null }
     ],
     money: {
-      status: "no_sample",
+      status: "third_party",
       summary: {
-        en: "The National League publishes no salary scale, and EHA has no reliable sample or third-party range for it, so we do not quote a number. Swiss contracts are usually stated in CHF; ask whether the figure is gross or net, what tax and social contributions are deducted, and what housing, car and insurance are included.",
-        ru: "National League не публикует шкалу зарплат, а у EHA нет ни надёжной выборки, ни диапазона стороннего источника, поэтому цифру мы не называем. Швейцарские контракты обычно указывают в CHF; уточняйте, брутто это или нетто, какие налоги и взносы вычитают и входят ли жильё, машина и страховка."
+        en: "The National League publishes no salary scale. The averages in the table above are unofficial and are not EHA data; a single offer can be far from them. Swiss contracts are usually stated in CHF; ask whether the figure is gross or net, what tax and social contributions are deducted, and what housing, car and insurance are included.",
+        ru: "National League не публикует шкалу зарплат. Средние цифры в таблице выше неофициальные, это не данные EHA; отдельное предложение может сильно от них отличаться. Швейцарские контракты обычно указывают в CHF; уточняйте, брутто это или нетто, какие налоги и взносы вычитают и входят ли жильё, машина и страховка."
       },
       examples: []
     },
@@ -2050,11 +2050,11 @@ const PROFILES = [
       { q: { en: "How many imports can play in the Swiss National League?", ru: "Сколько легионеров может играть в Swiss National League?" }, a: { en: "Six per game and ten per club over the 2026/27 season (four per game in the NL/SL qualification), under the league's game-operations directive.", ru: "Шесть на матч и десять на клуб за сезон 2026/27 (четыре на матч в квалификации NL/SL) — по директиве лиги." } },
       { q: { en: "Who does not count as a foreign player?", ru: "Кто не считается иностранцем?" }, a: { en: "Dual citizens and players with “like a Swiss” status. Players with S status do count as foreign.", ru: "Игроки с двойным гражданством и со статусом «как швейцарец». Игроки со статусом S считаются иностранцами." } },
       { q: { en: "When is the transfer deadline in 2026/27?", ru: "Когда срок переходов в 2026/27?" }, a: { en: `${CH("foreign", "en", { time: false })} at 24:00 for foreign players, including IIHF approval; ${CH("swiss", "en", { time: false })} for Swiss, dual-citizen and “like a Swiss” players.`, ru: `${CH("foreign", "ru", { time: false })} в 24:00 для иностранцев, включая одобрение IIHF; ${CH("swiss", "ru", { time: false })} для швейцарцев, игроков с двойным гражданством и «как швейцарцев».` } },
-      { q: { en: "What do Swiss National League players earn?", ru: "Сколько зарабатывают в Swiss National League?" }, a: { en: "There is no official salary scale and EHA has no reliable sample, so we do not quote a figure. Compare offers in CHF, gross and net, with housing, car and insurance listed.", ru: "Официальной шкалы нет, надёжной выборки у EHA тоже, поэтому цифру мы не называем. Сравнивайте предложения в CHF, брутто и нетто, с перечнем жилья, машины и страховки." } }
+      { q: { en: "What do Swiss National League players earn?", ru: "Сколько зарабатывают в Swiss National League?" }, a: { en: "There is no official figure. An independent estimate for 2026/27 gives an average of about €265,000 a year; a 2020 press report gave CHF 215,000. Compare offers in CHF, gross and net, with housing, car and insurance listed.", ru: "Официальной цифры нет. Независимая оценка на 2026/27 даёт в среднем около 265 000 евро в год; в прессе в 2020 году называли 215 000 франков. Сравнивайте предложения в CHF, брутто и нетто, с перечнем жилья, машины и страховки." } }
     ],
     missing: {
-      en: ["Any salary sample or reliable range.", "The exact age limit for “like a Swiss” status (23 in the 2021 decision, 22 in one broadcast report)."],
-      ru: ["Выборка или надёжный диапазон зарплат.", "Точный возрастной предел статуса «как швейцарец» (23 в решении 2021 года, 22 в одном телерепортаже)."]
+      en: ["Official salary data: only outside estimates are available.", "The exact age limit for “like a Swiss” status (23 in the 2021 decision, 22 in one broadcast report)."],
+      ru: ["Официальные данные о зарплатах: есть только внешние оценки.", "Точный возрастной предел статуса «как швейцарец» (23 в решении 2021 года, 22 в одном телерепортаже)."]
     },
     sources: ["nlWeisungen2627", "nlDecision2021", "sihfClubs", "semEu", "semNonEu", "iihfTransfer2026"]
   },
