@@ -19,3 +19,15 @@ Used in `#visa-work` of `guides/hockey-in-slovakia` and `ru/guides/hokkej-v-slov
 - **DIRECT**, Slovak Interior Ministry, foreign police FAQ no. 16 (July 2025): documents for temporary residence for employment under § 23 of the Aliens Act — travel document; proof of purpose by the ÚPSVaR confirmation that the vacancy can be filled (§ 23(1)) or by a work permit / employer confirmation that no permit is needed (§ 23(2)); criminal record not older than 90 days (home state and states of stay over 90 days in the last three years); proof of accommodation not older than 90 days; medical certificate within 30 days of receiving the residence document; administrative fee.
 - **DIRECT but dated (2009)**, Ministry of Labour / IOM brochure «Zamestnávanie cudzincov na Slovensku»: EU/EEA citizens need no work permit; a work permit alone does not allow work to start — temporary residence for employment is required. Used only for these two general statements.
 - Not stated on the page: residence permit duration, the 90-day exception and fees (only found in search copies of 404/2011; re-check on slov-lex before adding).
+
+## Немецкая страница «Eishockey-Ligen in Deutschland» (проверено 17.12.2026)
+
+| Утверждение | Источник |
+| --- | --- |
+| DEL: 14 клубов 2026/27 (список команд) | https://www.penny-del.org/statistik/saison-2026-27/hauptrunde/tabelle |
+| DEL2: 14 клубов, 52 матча, Playdowns 11–14 | https://www.del-2.org/spielmodus/ |
+| Oberliga: 12 Nord + 14 Süd | https://www.deb-online.de/2026/07/01/deb-oberligen-zulassungsverfahren-fuer-die-saison-2026-2027-abgeschlossen/ |
+| Bayernliga: 16 команд | https://bev-eissport.de/eishockey/die-katze-ist-aus-dem-sack-bayernliga-spielplan-2026-27-steht/ |
+| Regionalliga West: 11 команд | https://www.grefrather-eg.de/aktuelles/teilnehmerfeld-der-regionalliga-west-2026-27-steht-fest/ |
+| Regionalliga Nordost: 14 команд, объединение Nord и Ost | nwzonline.de, alles-lausitz.de (пресса) |
+| Baden-Württemberg-Liga: 7 команд; отказы чемпионов от повышения; условия подъёма DEL2–DEL и Oberliga–DEL2 | de.wikipedia.org (DEL 2026/27, Eishockey-Regionalliga 2026/27, Eishockey-Oberliga 2026/27) — не первичный источник |

@@ -7,7 +7,7 @@
 // evidence (Elite Prospects, Facebook, Instagram posts).
 
 const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
-const KEEP_HOSTS = /(^|\.)(eurohockeyagency\.com|eurohockeyagency\.ru|instagram\.com|facebook\.com|wa\.me|whatsapp\.com|t\.me|telegram\.me|linkedin\.com|youtube\.com|youtu\.be|vimeo\.com|eliteprospects\.com)$/i;
+const KEEP_HOSTS = /(^|\.)(localhost|eurohockeyagency\.com|eurohockeyagency\.ru|instagram\.com|facebook\.com|wa\.me|whatsapp\.com|t\.me|telegram\.me|linkedin\.com|youtube\.com|youtu\.be|vimeo\.com|eliteprospects\.com)$/i;
 // Visa and transfer guides keep links to the authorities, the IIHF and national
 // federations (owner decision 17.12.2026); media and other sites stay hidden.
 const AUTHORITY_PAGES = new RegExp(`^/guides/(${[
