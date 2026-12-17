@@ -22,3 +22,12 @@ Next check: when the 2026/27 directive is readable, confirm quota, per-game numb
 - Sec. 1.3.4: one club change per player per season within NL and Sky Swiss League. Sec. 1.3.3: U24 goaltenders born 2004 or later.
 - The directive does not state the "Wie Schweizer" age limit; 23 (2021 decision) vs 22 (SRF) stays open.
 - League page moved to the profile template (`ch-national-league`); country guides updated from "2025/26 allowed" to "2026/27 allows".
+
+## 2026-12-17: agent page, work permits for non-EU/EFTA players
+
+Pages: `guides/hockey-agent-in-switzerland` / `guides/hokkejnyj-agent-v-shvejcarii`.
+
+- SEM, Weisungen AIG, chapter 4, edition of 1 December 2026, https://www.sem.admin.ch/dam/de/sd-web/cmA1JoMin1JJ/weisungen-aug-kap4-d.pdf. Sec. 4.7.11.2.2: permits in team sports only if the team plays in one of the two top divisions; no loans below them; short appearances in a lower team of the same club only as an exception (acclimatisation, return from injury); third-country nationals not admitted as members or coaches of junior or amateur senior teams. Sec. 4.7.11.2.3: at least one year of experience in a top league with regular, significant playing time. Sec. 4.7.11.2.4: in principle full-time activity and pay; side job at most 40%.
+- SEM FAQ "Arbeit", https://www.sem.admin.ch/de/faq-arbeit, confirms the two-division rule and the loan ban. This replaces the dated 2016 SIHF source for the same point.
+- Not checked: salary guidelines for hockey in the annex to 4.7.11.2.3; a single Sky Swiss League import limit.
+- Read through a text-extraction tool, not line by line in the PDF: re-read sec. 4.7.11.2 in the PDF at the next review.
