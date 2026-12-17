@@ -1749,8 +1749,8 @@ const PROFILES = [
       ru: "Сколько зарабатывают в ICEHL и сколько легионеров может заявить команда?"
     },
     answer: {
-      en: "ICEHL players averaged about €49,000 net per season in an anonymous survey of about 130 players taken at the end of 2025. Club averages ran from about €23,000 to €75,000. EHA's own approximate range is €35,000–150,000+, but the survey shows lower pay at small clubs. A team may dress up to 10 imports on a 22-player game sheet.",
-      ru: "В среднем игроки ICEHL получают около 49 000 евро на руки за сезон: это данные анонимного опроса примерно 130 игроков в конце 2025 года. Среднее по клубам от 23 000 до 75 000 евро. Приблизительный диапазон EHA: 35 000–150 000+ евро, но опрос показывает, что в небольших клубах платят меньше. На матч команда может заявить до 10 легионеров в протоколе на 22 игрока."
+      en: "ICEHL players averaged about €49,000 net per season in an anonymous survey of about 130 players taken at the end of 2025. Club averages ran from about €23,000 to €75,000. EHA's own approximate range is €15,000–150,000+. A team may dress up to 10 imports on a 22-player game sheet.",
+      ru: "В среднем игроки ICEHL получают около 49 000 евро на руки за сезон: это данные анонимного опроса примерно 130 игроков в конце 2025 года. Среднее по клубам от 23 000 до 75 000 евро. Приблизительный диапазон EHA: 15 000–150 000+ евро. На матч команда может заявить до 10 легионеров в протоколе на 22 игрока."
     },
     fitFor: {
       en: "It fits an import who can play a top-six forward, top-four defence or starting-goaltender role in a 14-team professional league. For a North American player that usually means a solid AHL or strong ECHL record; for a European, a regular role in a top division or a leading role in a strong second division. Younger players often get more from the Alps Hockey League's ice time than from a fourth-line ICEHL spot.",
@@ -1843,7 +1843,7 @@ const PROFILES = [
           checkedAt: "2026-12-17"
         },
         {
-          value: { en: "EUR 35,000–150,000+ per season (EHA estimate)", ru: "35 000–150 000+ евро за сезон (оценка EHA)" },
+          value: { en: "EUR 15,000–150,000+ per season (EHA estimate)", ru: "15 000–150 000+ евро за сезон (оценка EHA)" },
           note: { en: "Approximate market range from EHA, not contract data; gross or net not specified.", ru: "Приблизительный рыночный диапазон EHA, не данные контрактов; брутто или нетто не уточняется." },
           source: "ehaIcehlSalaries",
           checkedAt: "2026-11-16"

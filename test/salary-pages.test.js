@@ -18,13 +18,13 @@ test("salary hub compares leagues; ICEHL and AlpsHL pay has its own guide", () =
     // the hub's ICEHL answer agrees with the deep guide and links to it
     assert.ok(!/ICEHL salary scale is not verified|сетка ICEHL в этом гайде не подтверждена/.test(h), `${hub}: old contradicting answer`);
     assert.ok(h.includes(link), `${hub}: link to ${link}`);
-    assert.ok(/35,000 to €150,000|35 000 до €150 000/.test(h) && /35,000 to €150,000|35 000 до €150 000/.test(d));
+    assert.ok(/15,000 to €150,000|15 000 до €150 000/.test(h) && /15,000 to €150,000|15 000 до €150 000/.test(d));
   }
 });
 
-test("every €35k–150k (ICEHL) and €15k–45k (AlpsHL) figure is labelled as an EHA estimate", () => {
+test("every €15k–150k (ICEHL) and €15k–45k (AlpsHL) figure is labelled as an EHA estimate", () => {
   const root = path.join(__dirname, "..", "public");
-  const re = /(?:€\s?)?(35[,\s]000\s?(?:–|-|to|до)\s?€?\s?150[,\s]000|15[,\s]000\s?(?:–|-|to|до)\s?€?\s?45[,\s]000)/g;
+  const re = /(?:€\s?)?(15[,\s]000\s?(?:–|-|to|до)\s?€?\s?150[,\s]000|15[,\s]000\s?(?:–|-|to|до)\s?€?\s?45[,\s]000)/g;
   for (const file of [...walk(path.join(root, "en")), ...walk(path.join(root, "ru"))]) {
     const text = fs.readFileSync(file, "utf8").replace(/<[^>]+>/g, " ");
     for (const m of text.matchAll(re)) {

@@ -149,7 +149,7 @@ test("ICEHL: salary answer first, own 2026/27 club list kept before the rules, i
     const clubs = html.indexOf('id="icehl-clubs"');
     assert.ok(clubs > 0 && clubs < html.indexOf('id="import-rules"'), `${url}: clubs before rules`);
     assert.ok(!html.includes("LEAGUE_CLUBS"), "clubs markers removed");
-    assert.ok(/35[ ,]000–150[ ,]000\+/.test(html), "EHA salary estimate shown");
+    assert.ok(/15[ ,]000–150[ ,]000\+/.test(html), "EHA salary estimate shown");
     assert.ok(html.includes(url.startsWith("/ru") ? "сообщение прессы, не регламент" : "press report, not a regulation"));
   }
 });

@@ -43,7 +43,7 @@ test("top-10 leagues table is built from league profiles, with press rules label
   const rows = html.match(/<tr data-league-id="[a-z0-9-]+"/g) || [];
   assert.equal(rows.length, 10);
   assert.ok(html.includes("press report, not a regulation"));
-  assert.ok(html.includes("€35,000–150,000+") || html.includes("EUR 35,000–150,000+"));
+  assert.ok(html.includes("€15,000–150,000+") || html.includes("EUR 15,000–150,000+"));
 });
 
 test("comparison and byline blocks: no salary invented, byline names the agent as author", () => {
