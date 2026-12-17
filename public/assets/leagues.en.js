@@ -431,11 +431,11 @@ window.EHA_LEAGUES = {
       "age": "senior",
       "open": "mid",
       "note": "International top division",
-      "imports": "Under the 2022 rule: at least 12 domestic players (two under 24) on a 22-player sheet, so up to 10 imports; 26 over-24 players per season. The 2026/27 number is not confirmed by a league document.",
+      "imports": "Up to 10 imports on a 22-player sheet; at least 12 domestic players, two of them under 24. Up to 26 over-24 players per season. The 2026/27 number comes from the press and a club.",
       "review": {
-        "reviewedAt": "2026-11-18",
+        "reviewedAt": "2026-12-17",
         "season": "2026/27",
-        "scope": "Press reports of the 2022 roster rule; no 2026/27 league document seen",
+        "scope": "Press and club statements of June 2026; no 2026/27 league document seen",
         "status": "partial",
         "sources": [
           "https://www.laola1.at/de/red/wintersport/eishockey/ice-hockey-league/ice-scout/ice---legionaere-und-nachwuchsspieler--neue-kaderregeln-erklaert/"

@@ -431,11 +431,11 @@ window.EHA_LEAGUES = {
       "age": "senior",
       "open": "mid",
       "note": "Международный высший дивизион",
-      "imports": "По правилу 2022 года: в протоколе на 22 игрока не меньше 12 местных (двое моложе 24), то есть до 10 легионеров; 26 игроков старше 24 лет за сезон. Число на 2026/27 не подтверждено документом лиги.",
+      "imports": "До 10 легионеров в протоколе на 22 игрока; не меньше 12 местных, двое из них моложе 24 лет. За сезон до 26 игроков старше 24 лет. Число на 2026/27 по данным прессы и клуба.",
       "review": {
-        "reviewedAt": "2026-11-18",
+        "reviewedAt": "2026-12-17",
         "season": "2026/27",
-        "scope": "Press reports of the 2022 roster rule; no 2026/27 league document seen",
+        "scope": "Press and club statements of June 2026; no 2026/27 league document seen",
         "status": "partial",
         "sources": [
           "https://www.laola1.at/de/red/wintersport/eishockey/ice-hockey-league/ice-scout/ice---legionaere-und-nachwuchsspieler--neue-kaderregeln-erklaert/"

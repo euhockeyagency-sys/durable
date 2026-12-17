@@ -150,6 +150,18 @@ const SOURCES = {
     label: { en: "Hockey-News.info: KAC president proposes counting EU players as domestic (November 2026, press)", ru: "Hockey-News.info: президент KAC предлагает считать игроков ЕС местными (ноябрь 2026, пресса)" },
     url: "https://www.hockey-news.info/neue-kaderregel-koennte-icehl-auf-den-kopf-stellen-kac-praesident-schwaiger-macht-druck/"
   },
+  hnPlayerSurvey: {
+    label: { en: "Hockey-News.info: younion players' survey on ICEHL pay (10 July 2026, press)", ru: "Hockey-News.info: опрос younion о зарплатах в ICEHL (10 июля 2026, пресса)" },
+    url: "https://www.hockey-news.info/spannende-einblicke-in-die-icehl-spielergehaelter-salzburg-klar-vorne-linz-kac-und-graz-folgen/"
+  },
+  hnMilanoImports: {
+    label: { en: "Hockey-News.info: at most ten imports per game sheet (29 June 2026, press)", ru: "Hockey-News.info: не больше десяти легионеров в протоколе (29 июня 2026, пресса)" },
+    url: "https://www.hockey-news.info/icehl-naechster-legionaer-fuer-den-hc-milano/"
+  },
+  pioneersImports: {
+    label: { en: "Pioneers Vorarlberg: all ten import places for 2026/27 (11 June 2026)", ru: "Pioneers Vorarlberg: все десять мест легионеров на 2026/27 (11 июня 2026)" },
+    url: "https://www.pioneers.hockey/2026/06/11/pioneers-vorarlberg-sichern-teilnahme-an-der-win2day-ice-hockey-league-2026-27/"
+  },
   ehaIcehlSalaries: {
     label: { en: "EHA: ICEHL and Alps Hockey League salaries (approximate EHA estimate)", ru: "EHA: зарплаты в ICEHL и Alps Hockey League (приблизительная оценка EHA)" },
     url: "https://eurohockeyagency.com/guides/icehl-and-alps-hockey-league-salaries"
@@ -1731,14 +1743,14 @@ const PROFILES = [
     paths: { en: "/leagues/austria-ice-hockey-league", ru: "/ligi/avstriya-ice-hockey-league" },
     guide: { en: "/guides/hockey-in-austria", ru: "/guides/hokkej-v-avstrii" },
     season: "2026/27",
-    checkedAt: "2026-11-18",
+    checkedAt: "2026-12-17",
     question: {
       en: "What do ICEHL players earn, and how many imports can a team dress?",
       ru: "Сколько зарабатывают в ICEHL и сколько легионеров может заявить команда?"
     },
     answer: {
-      en: "By EHA's approximate estimate an ICEHL player earns about €35,000–150,000+ per season; there is no official salary scale, so the contract decides. Imports: under the roster rule introduced in 2022, a 22-player game sheet must include at least 12 domestic players (two of them under 24), which leaves up to 10 places for imports, and a club may register at most 26 players over 24 in a season. A step-down to 8 imports per game from 2026/27 was announced in 2022; EHA has not seen a 2026/27 league document confirming whether it applies, so ask the club for the current number.",
-      ru: "По приблизительной оценке EHA, игрок ICEHL получает около 35 000–150 000+ евро за сезон; официальной шкалы нет, сумму определяет контракт. Легионеры: по правилу, введённому в 2022 году, в протоколе на 22 игрока должно быть не меньше 12 местных игроков (двое из них моложе 24 лет), то есть легионерам остаётся до 10 мест, а за сезон клуб может зарегистрировать не больше 26 игроков старше 24 лет. В 2022 году объявляли снижение до 8 легионеров на матч с сезона 2026/27; документа лиги на 2026/27, который бы это подтверждал, EHA не видела — уточняйте текущее число у клуба."
+      en: "ICEHL players averaged about €49,000 net per season in an anonymous survey of about 130 players taken at the end of 2025. Club averages ran from about €23,000 to €75,000. EHA's own approximate range is €35,000–150,000+, but the survey shows lower pay at small clubs. A team may dress up to 10 imports on a 22-player game sheet.",
+      ru: "В среднем игроки ICEHL получают около 49 000 евро на руки за сезон: это данные анонимного опроса примерно 130 игроков в конце 2025 года. Среднее по клубам от 23 000 до 75 000 евро. Приблизительный диапазон EHA: 35 000–150 000+ евро, но опрос показывает, что в небольших клубах платят меньше. На матч команда может заявить до 10 легионеров в протоколе на 22 игрока."
     },
     fitFor: {
       en: "It fits an import who can play a top-six forward, top-four defence or starting-goaltender role in a 14-team professional league. For a North American player that usually means a solid AHL or strong ECHL record; for a European, a regular role in a top division or a leading role in a strong second division. Younger players often get more from the Alps Hockey League's ice time than from a fourth-line ICEHL spot.",
@@ -1765,25 +1777,25 @@ const PROFILES = [
     rules: [
       {
         id: "at-icehl-gamesheet",
-        season: "Rule introduced 2022/23 (press)",
+        season: "2026/27",
         scope: "game_sheet",
         category: { en: "Non-domestic players (imports)", ru: "Неместные игроки (легионеры)" },
         value: {
-          en: "Up to 22 players on the game sheet; at least 12 must be domestic players, including at least two domestic players under 24. The other places — up to 10 — may be imports. If 12 domestic players are not available, the sheet gets shorter; imports cannot fill the gap.",
-          ru: "В протоколе до 22 игроков; не меньше 12 из них — местные, включая минимум двух местных моложе 24 лет. Остальные места — до 10 — могут занять легионеры. Если 12 местных нет, протокол сокращается; легионерами недостачу не закрыть."
+          en: "Up to 22 players on the game sheet, with no more than 10 imports. At least 12 must be domestic players, including two under 24. If a team is short of domestic players, the sheet gets shorter: imports cannot fill the gap.",
+          ru: "В протоколе до 22 игроков, из них не больше 10 легионеров. Не меньше 12 должны быть местными, включая двоих моложе 24 лет. Если местных не хватает, протокол сокращается: легионерами места не заполнить."
         },
         exceptions: {
-          en: "A dual citizen who is not yet eligible to play for that country counts as non-domestic. A 2022 announcement planned a reduction to 9 imports for 2024/25–2025/26 and 8 from 2026/27; EHA has not seen a league document confirming the 2026/27 number. In November 2026 a club president publicly proposed counting EU players as domestic; that is a proposal, not a rule.",
-          ru: "Игрок с двойным гражданством, который ещё не имеет права играть за эту страну, считается неместным. В 2022 году объявляли снижение до 9 легионеров в 2024/25–2025/26 и до 8 с 2026/27; документа лиги с числом на 2026/27 EHA не видела. В ноябре 2026 года президент одного из клубов публично предложил считать игроков из ЕС местными — это предложение, а не правило."
+          en: "A club can have more than 10 imports under contract and rotate them. A dual citizen who cannot yet play for that country's national team counts as an import. A cut to 8 imports from 2026/27 was announced in 2022, but in June 2026 a club and the press still gave 10 for this season. The agreement between the league and the Austrian federation ends after the season, so the rule may change for 2027/28.",
+          ru: "В контракте у клуба может быть больше 10 легионеров, их меняют от матча к матчу. Игрок с двойным гражданством, который ещё не может выступать за сборную этой страны, считается легионером. В 2022 году объявляли снижение до 8 мест с 2026/27, но в июне 2026 года клуб и пресса по-прежнему называли 10 на этот сезон. Договор лиги с федерацией Австрии заканчивается после сезона, поэтому в 2027/28 правило может измениться."
         },
         ref: null,
         status: "press",
-        source: "laolaRules2022",
-        checkedAt: "2026-11-18"
+        source: "hnMilanoImports",
+        checkedAt: "2026-12-17"
       },
       {
         id: "at-icehl-season",
-        season: "Rule introduced 2022/23 (press)",
+        season: "2022/23",
         scope: "registration",
         category: { en: "Players over 24 per season", ru: "Игроки старше 24 лет за сезон" },
         value: {
@@ -1820,10 +1832,16 @@ const PROFILES = [
     money: {
       status: "eha_estimate",
       summary: {
-        en: "There is no official ICEHL salary scale. EHA's approximate estimate is about €35,000–150,000+ per season; the low end is a young or depth player at a small-budget club, the high end a top-line import at a large-budget club. Clubs quote gross or net differently — always ask which.",
-        ru: "Официальной шкалы зарплат ICEHL нет. Приблизительная оценка EHA — около 35 000–150 000+ евро за сезон; нижняя граница — молодой игрок или игрок глубины в небогатом клубе, верхняя — легионер первых звеньев в клубе с большим бюджетом. Клубы называют суммы по-разному — всегда уточняйте, брутто это или нетто."
+        en: "The table near the top of this page gives average pay at eight clubs. These are net amounts from a players' survey, not EHA data. There is no official salary scale and no minimum wage. A contract may quote gross or net, so always ask which.",
+        ru: "В таблице выше указаны средние зарплаты в восьми клубах. Это суммы на руки из опроса игроков, а не данные EHA. Официальной шкалы и минимальной зарплаты в лиге нет. В контракте может стоять сумма до или после налогов: всегда уточняйте."
       },
       examples: [
+        {
+          value: { en: "EUR 25,000–95,000 net per season for imports", ru: "25 000–95 000 евро на руки за сезон у легионеров" },
+          note: { en: "Lowest and highest club medians in the players' survey, end of 2025.", ru: "Самая низкая и самая высокая медиана по клубам в опросе игроков, конец 2025 года." },
+          source: "hnPlayerSurvey",
+          checkedAt: "2026-12-17"
+        },
         {
           value: { en: "EUR 35,000–150,000+ per season (EHA estimate)", ru: "35 000–150 000+ евро за сезон (оценка EHA)" },
           note: { en: "Approximate market range from EHA, not contract data; gross or net not specified.", ru: "Приблизительный рыночный диапазон EHA, не данные контрактов; брутто или нетто не уточняется." },
@@ -1857,24 +1875,25 @@ const PROFILES = [
       ]
     },
     importSummary: {
-      en: "Up to 10 imports on a 22-player game sheet under the 2022 rule; the 2026/27 number is not confirmed.",
-      ru: "До 10 легионеров в протоколе на 22 игрока по правилу 2022 года; число на 2026/27 не подтверждено."
+      en: "Up to 10 imports on a 22-player game sheet in 2026/27 (press).",
+      ru: "До 10 легионеров в протоколе на 22 игрока в 2026/27 (по данным прессы)."
     },
     calcChecks: {
-      en: ["EHA estimate: €35,000–150,000+ per season; ask gross or net.", "Up to 10 imports on a 22-player sheet under the 2022 rule; the 2026/27 number is not confirmed.", "Work permit depends on the club's country (AT, IT, SI, HU)."],
-      ru: ["Оценка EHA: 35 000–150 000+ евро за сезон; уточняйте брутто или нетто.", "До 10 легионеров в протоколе на 22 игрока по правилу 2022 года; число на 2026/27 не подтверждено.", "Разрешение на работу зависит от страны клуба (AT, IT, SI, HU)."]
+      en: ["Players' survey: about €49,000 net per season on average; ask gross or net.", "Up to 10 imports on a 22-player sheet in 2026/27 (press).", "Work permit depends on the club's country (AT, IT, SI, HU)."],
+      ru: ["Опрос игроков: в среднем около 49 000 евро на руки за сезон; уточняйте, до или после налогов.", "До 10 легионеров в протоколе на 22 игрока в 2026/27 (по данным прессы).", "Разрешение на работу зависит от страны клуба (AT, IT, SI, HU)."]
     },
     faq: [
-      { q: { en: "What is the average ICEHL salary?", ru: "Какая средняя зарплата в ICEHL?" }, a: { en: "There is no official average or scale. EHA's approximate range is €35,000–150,000+ per season, depending on role, club budget and country; always ask whether a figure is gross or net.", ru: "Официальной средней или шкалы нет. Приблизительный диапазон EHA — 35 000–150 000+ евро за сезон в зависимости от роли, бюджета клуба и страны; всегда уточняйте, брутто это или нетто." } },
-      { q: { en: "How many imports can play in the ICEHL?", ru: "Сколько легионеров может играть в ICEHL?" }, a: { en: "Under the 2022 rule, at least 12 domestic players on a 22-player sheet, so up to 10 imports. A reduction to 8 from 2026/27 was announced in 2022 but is not confirmed by a league document EHA has seen.", ru: "По правилу 2022 года в протоколе на 22 игрока не меньше 12 местных, то есть до 10 легионеров. Снижение до 8 с 2026/27 объявляли в 2022 году, но документом лиги, который видела EHA, это не подтверждено." } },
-      { q: { en: "Do EU players count as imports in the ICEHL?", ru: "Считаются ли игроки из ЕС легионерами в ICEHL?" }, a: { en: "Under the current rule, a player is domestic only for his club's country, so an EU citizen from another country counts as an import. Counting EU players as domestic was proposed in November 2026 but is not a rule.", ru: "По действующему правилу игрок считается местным только для страны своего клуба, поэтому гражданин ЕС из другой страны — легионер. Считать игроков ЕС местными предложили в ноябре 2026 года, но это не правило." } },
-      { q: { en: "How many teams play in 2026/27?", ru: "Сколько команд в 2026/27?" }, a: { en: "Fourteen clubs from Austria, Italy, Slovenia and Hungary, 52 regular-season games each.", ru: "Четырнадцать клубов из Австрии, Италии, Словении и Венгрии, по 52 матча регулярного чемпионата." } }
+      { q: { en: "What is the average ICEHL salary?", ru: "Какая средняя зарплата в ICEHL?" }, a: { en: "About €49,000 net per season, according to an anonymous survey of about 130 players at the end of 2025. Club figures exist only for the eight Austrian clubs. The league publishes no official average.", ru: "Около 49 000 евро на руки за сезон по анонимному опросу примерно 130 игроков в конце 2025 года. Суммы по клубам есть только для восьми австрийских. Официальную среднюю зарплату лига не публикует." } },
+      { q: { en: "Which ICEHL club pays the most?", ru: "Какой клуб ICEHL платит больше всех?" }, a: { en: "Red Bull Salzburg, with an average of about €75,000 net per season in the survey. Graz is next at about €58,000. Imports at both clubs had a median of about €95,000.", ru: "Red Bull Salzburg: в среднем около 75 000 евро на руки за сезон по опросу. Следом Graz99ers, около 58 000. У легионеров обоих клубов медиана около 95 000 евро." } },
+      { q: { en: "How many imports can play in the ICEHL?", ru: "Сколько легионеров может играть в ICEHL?" }, a: { en: "Up to 10 on a 22-player game sheet in 2026/27, according to the press and one of the clubs. A club can have more under contract.", ru: "До 10 в протоколе на 22 игрока в 2026/27, по данным прессы и одного из клубов. В контракте их может быть больше." } },
+      { q: { en: "Do EU players count as imports in the ICEHL?", ru: "Считаются ли игроки из ЕС легионерами в ICEHL?" }, a: { en: "Yes, if they are not domestic players for their club's country. In November 2026 a club president proposed treating all EU players as domestic, but that is not a rule.", ru: "Да, если они не считаются местными для страны своего клуба. В ноябре 2026 года президент одного из клубов предложил считать всех игроков из ЕС местными, но это пока не правило." } },
+      { q: { en: "How many teams play in the ICEHL?", ru: "Сколько команд в ICEHL?" }, a: { en: "Fourteen in 2026/27: eight from Austria, three from Italy, two from Hungary and one from Slovenia. Each plays 52 regular-season games.", ru: "Четырнадцать в 2026/27: восемь из Австрии, три из Италии, две из Венгрии и одна из Словении. Каждая играет 52 матча регулярного чемпионата." } }
     ],
     missing: {
-      en: ["The ICEHL roster rule document for 2026/27 (import number, domestic definition).", "The import registration or trading deadline for 2026/27.", "Work permit procedures per club country."],
-      ru: ["Документ ICEHL о составах на 2026/27 (число легионеров, определение местного игрока).", "Срок регистрации или обмена легионеров на 2026/27.", "Процедуры разрешения на работу в каждой стране клубов."]
+      en: ["The league's own roster rule document for 2026/27.", "The import registration or trading deadline for 2026/27.", "Work permit procedures per club country."],
+      ru: ["Документ самой лиги о составах на 2026/27.", "Срок регистрации или обмена легионеров на 2026/27.", "Процедуры разрешения на работу в каждой стране клубов."]
     },
-    sources: ["icehlGameMode", "laolaRules2022", "laolaRules2023", "hnEuProposal", "ehaIcehlSalaries", "phieSalaries", "euPortal", "iihfTransfer2026"]
+    sources: ["icehlGameMode", "hnPlayerSurvey", "hnMilanoImports", "pioneersImports", "laolaRules2022", "laolaRules2023", "hnEuProposal", "ehaIcehlSalaries", "phieSalaries", "euPortal", "iihfTransfer2026"]
   },
 
   {
