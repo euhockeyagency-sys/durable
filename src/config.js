@@ -87,6 +87,9 @@ function loadConfig(env = process.env) {
     // The admin view is protected by a password login (src/admin-auth.js). A
     // short or missing password disables the route entirely.
     adminPassword: env.ADMIN_PASSWORD || "",
+    // Pages do not show information sources (owner decision 17.12.2026, src/hide-sources.js).
+    // SHOW_SOURCES=on brings them back, e.g. for an internal fact check.
+    hideSources: env.SHOW_SOURCES !== "on",
     // Intake automation. Elite Prospects data only via the official, licensed
     // API (organisation key); without it the form is filled in manually.
     eliteProspectsApiKey: env.EP_API_KEY || "",

@@ -8,7 +8,7 @@
 //   (game sheet, registration, transfer, eligibility) and its source;
 // - status "official" means EHA read the federation or league document itself;
 //   "press" means a media report, shown as such; nothing else is published;
-// - money: publish an average only with a reliable sample. Third-party ranges
+// - money: publish an average only with a reliable sample. Unofficial ranges
 //   are labelled as such, with currency and what the source does not say;
 // - `missing` lists what EHA has not confirmed yet. It is shown on the page so
 //   a reader knows what to ask the club.
@@ -630,8 +630,8 @@ const PROFILES = [
         {
           value: { en: "EUR 15,000–60,000+", ru: "15 000–60 000+ евро" },
           note: {
-            en: "Third-party range for the “Polish Hockey League”. The source does not say gross or net, per year or per season, or what is included.",
-            ru: "Диапазон стороннего сайта для «Polish Hockey League». Источник не уточняет, брутто это или нетто, за год или за сезон и что входит в сумму."
+            en: "Unofficial range for the “Polish Hockey League”. It does not show gross or net, per year or per season, or what is included.",
+            ru: "Неофициальный диапазон для «Polish Hockey League». Источник не уточняет, брутто это или нетто, за год или за сезон и что входит в сумму."
           },
           source: "phieSalaries",
           checkedAt: "2026-11-15"
@@ -853,8 +853,8 @@ const PROFILES = [
         {
           value: { en: "EUR 25,000–90,000", ru: "25 000–90 000 евро" },
           note: {
-            en: "Third-party range for DEL2. The source does not say gross or net, per year or per season, or what is included.",
-            ru: "Диапазон стороннего сайта для DEL2. Источник не уточняет брутто или нетто, за год или за сезон и что входит."
+            en: "Unofficial range for DEL2. It does not show gross or net, per year or per season, or what is included.",
+            ru: "Неофициальный диапазон для DEL2. Неизвестно, брутто или нетто, за год или за сезон и что входит."
           },
           source: "phieSalaries",
           checkedAt: "2026-11-15"
@@ -1046,8 +1046,8 @@ const PROFILES = [
         {
           value: { en: "EUR 15,000–40,000 (imports)", ru: "15 000–40 000 евро (легионеры)" },
           note: {
-            en: "Third-party range for Oberliga imports. The source does not say gross or net, per year or per season, or what is included.",
-            ru: "Диапазон стороннего сайта для легионеров Oberliga. Источник не уточняет брутто или нетто, за год или за сезон и что входит."
+            en: "Unofficial range for Oberliga imports. It does not show gross or net, per year or per season, or what is included.",
+            ru: "Неофициальный диапазон для легионеров Oberliga. Неизвестно, брутто или нетто, за год или за сезон и что входит."
           },
           source: "phieSalaries",
           checkedAt: "2026-11-15"
@@ -1531,7 +1531,7 @@ const PROFILES = [
       examples: [
         {
           value: { en: "EUR 15,000–50,000", ru: "15 000–50 000 евро" },
-          note: { en: "Third-party range for Erste Liga (Hungary and Romania). The source does not say gross or net, per year or per season, or what is included.", ru: "Диапазон стороннего сайта для Erste Liga (Венгрия и Румыния). Источник не уточняет брутто или нетто, за год или за сезон и что входит." },
+          note: { en: "Unofficial range for Erste Liga (Hungary and Romania). It does not show gross or net, per year or per season, or what is included.", ru: "Неофициальный диапазон для Erste Liga (Венгрия и Румыния). Неизвестно, брутто или нетто, за год или за сезон и что входит." },
           source: "phieSalaries",
           checkedAt: "2026-11-15"
         }
@@ -1832,7 +1832,7 @@ const PROFILES = [
         },
         {
           value: { en: "EUR 40,000–150,000+", ru: "40 000–150 000+ евро" },
-          note: { en: "Third-party range. The source does not say gross or net, per year or per season, or what is included.", ru: "Диапазон стороннего сайта. Источник не уточняет брутто или нетто, за год или за сезон и что входит." },
+          note: { en: "Unofficial range. It does not show gross or net, per year or per season, or what is included.", ru: "Неофициальный диапазон. Неизвестно, брутто или нетто, за год или за сезон и что входит." },
           source: "phieSalaries",
           checkedAt: "2026-11-15"
         }

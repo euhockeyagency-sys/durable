@@ -15,6 +15,7 @@ const { leagueEditorial } = require("./league-editorial");
 const { leagueFacts } = require("./league-facts");
 const { applyLeagueProfiles } = require("./league-profile");
 const { applyArticleBlocks } = require("./article-blocks");
+const { hideSources } = require("./hide-sources");
 const { createSchemaState } = require("./intake/schema-state");
 const { guideIndex, relatedGuides } = require("./guide-index");
 const { leaguesItemList } = require("./league-list");
@@ -1078,6 +1079,7 @@ function renderBody(data, extension, config, context) {
     else if (logicalPath.startsWith("/guides/")) html = html.replace("</main>", `${relatedGuides(logicalPath, locale)}</main>`);
     else if (logicalPath.startsWith("/leagues/") || logicalPath.startsWith("/ligi/")) html = html.replace("</main>", `${leagueRelatedLinks(logicalPath, locale)}</main>`);
   }
+  if (extension === ".html" && config.hideSources) html = hideSources(html, logicalPath);
   if (extension === ".html" && !config.turnstileConfigured) {
     html = html
       .replace(/<script src="https:\/\/challenges\.cloudflare\.com\/turnstile\/v0\/api\.js" async defer><\/script>\s*/g, "")

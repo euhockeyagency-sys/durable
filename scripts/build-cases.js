@@ -27,11 +27,11 @@ const T = {
   en: { rules: "Verified rules (dated)", rulesNote: "Checked against the source on the date shown; confirm the current season with the club.", comp: "Competition", season: "Season", rule: "Rule", src: "Source", checked: "Checked",
         kinds: { import_limit: "Roster / import rule", registration: "Registration", residence_work: "Residence and work", transfer: "Transfer" },
         cases: "Confirmed EHA transfers to this country", casesNote: "Only moves confirmed by a public source are shown; a previous transfer does not guarantee one for another player.",
-        status: { elite_prospects_history: "Elite Prospects history", club_announcement: "Club announcement" }, seasonNA: "not stated in the source", allCases: "All confirmed cases" },
+        status: { elite_prospects_history: "Elite Prospects history", club_announcement: "Club announcement" }, seasonNA: "not stated", allCases: "All confirmed cases" },
   ru: { rules: "Проверенные правила (с датой)", rulesNote: "Сверено с источником на указанную дату; актуальный сезон уточняйте у клуба.", comp: "Соревнование", season: "Сезон", rule: "Правило", src: "Источник", checked: "Проверено",
         kinds: { import_limit: "Правило состава / легионеров", registration: "Регистрация", residence_work: "Проживание и работа", transfer: "Трансфер" },
         cases: "Подтверждённые переходы EHA в эту страну", casesNote: "Показаны только переходы, подтверждённые публичным источником; прошлый переход не гарантирует результат другому игроку.",
-        status: { elite_prospects_history: "История на Elite Prospects", club_announcement: "Объявление клуба" }, seasonNA: "в источнике не указан", allCases: "Все подтверждённые кейсы" },
+        status: { elite_prospects_history: "История на Elite Prospects", club_announcement: "Объявление клуба" }, seasonNA: "не указан", allCases: "Все подтверждённые кейсы" },
 };
 
 function block(code, locale) {
