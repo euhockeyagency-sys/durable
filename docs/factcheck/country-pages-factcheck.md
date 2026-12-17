@@ -31,3 +31,15 @@ Used in `#visa-work` of `guides/hockey-in-slovakia` and `ru/guides/hokkej-v-slov
 | Regionalliga West: 11 команд | https://www.grefrather-eg.de/aktuelles/teilnehmerfeld-der-regionalliga-west-2026-27-steht-fest/ |
 | Regionalliga Nordost: 14 команд, объединение Nord и Ost | nwzonline.de, alles-lausitz.de (пресса) |
 | Baden-Württemberg-Liga: 7 команд; отказы чемпионов от повышения; условия подъёма DEL2–DEL и Oberliga–DEL2 | de.wikipedia.org (DEL 2026/27, Eishockey-Regionalliga 2026/27, Eishockey-Oberliga 2026/27) — не первичный источник |
+
+## Хоккейные академии США и Канады: добавлено 17.12.2026
+
+| Академия | Источник | Как прочитано |
+| --- | --- | --- |
+| TPH Academy St. Louis: $25,999 + $99 | https://tphstlouis.com/tuition | прочитана страница 17.12.2026 |
+| Notre Dame Hounds: CAD 75,000 + 10,000 (иностранцы), 32,000 (Саскачеван) | PDF тарифов 2026-2027 на atholmurraycollege.notredame.ca | прочитан PDF |
+| Pilot Mound: цена не указана на странице | https://pilotmoundhockeyacademy.com/program-fees/ | 17.12.2026 страница отдаёт 404, прежние цифры из поиска не используем |
+| Edge School: CAD 22,150 (7–12 классы, жители Альберты) + 710; сбор для иностранцев 5,000 + полная стоимость обучения | https://edgeschool.com/admissions/tuition/ | прочитана страница 17.12.2026 |
+| Lovell: цена одна для всех, сумма не указана | https://lovellacademy.org/admissions/tuition-merit/ | прочитана страница |
+| Bishop Kearney TDP: $13,900 (местная программа) | https://www.bkhs.org/athletics/training-and-development-program-for-hockey | выдержка поиска с сайта |
+| Palm Springs: старт 2025, Desert Christian Academy, цены не нашли | https://pshockey.com/program/ | выдержка поиска с сайта |

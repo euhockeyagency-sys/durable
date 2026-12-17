@@ -7,15 +7,15 @@ const PAGES = { en: "en/guides/hockey-academies-in-north-america.html", ru: "ru/
 const read = (p) => fs.readFileSync(path.join(__dirname, "..", "public", p), "utf8");
 const jsonLd = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 
-test("North American academies guide has one price block", () => {
+test("North American academies guide: one price table, one explanation per academy", () => {
   for (const [locale, file] of Object.entries(PAGES)) {
     const html = read(file);
-    assert.equal((html.match(/<table class="league-table">/g) || []).length, 1, `${locale}: one price table`);
-    assert.ok(!/US boarding prep schools: what they actually charge|Prep-школы США: что реально стоит/.test(html), `${locale}: duplicate price section removed`);
-    // each programme's price appears in the table only (CIHA and OHA were duplicated in prose)
-    const outsideTable = html.replace(/<table class="league-table">[\s\S]*?<\/table>/, "").replace(/<script[\s\S]*?<\/script>/g, "");
-    for (const price of ["53,900", "53 900", "60,700", "60 700", "83,700", "83 700"]) assert.ok(!outsideTable.includes(price), `${locale}: ${price} outside the table`);
-    assert.ok(/Ontario Hockey Academy \(OHA\)<\/td>/.test(html), `${locale}: OHA row in the table`);
+    const tables = html.match(/<table class="league-table league-table--pair">[\s\S]*?<\/table>/g) || [];
+    assert.equal(tables.length, 1, `${locale}: one price table`);
+    const names = [...tables[0].matchAll(/<tr><td[^>]*><strong>([^<]+)<\/strong>/g)].map((m) => m[1]);
+    assert.ok(names.length >= 17, `${locale}: ${names.length} academies`);
+    const block = html.slice(html.indexOf('id="academy-prices-explained"'));
+    for (const name of names) assert.ok(block.includes(`<h3>${name}</h3>`), `${locale}: ${name} explained`);
   }
 });
 
