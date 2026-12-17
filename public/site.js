@@ -104,7 +104,15 @@ const CONSENT_KEY='eha-cookie-consent';
 const updateConsent=granted=>{if(typeof gtag==='function')gtag('consent','update',{analytics_storage:granted?'granted':'denied'})};
 // Metrika (tag.js) is fetched only here, after consent; nothing loads before it.
 const initYandex=()=>{if(typeof ym!=='function'){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=110889446','ym')}ym(110889446,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',accurateTrackBounce:true,trackLinks:true})};
+// Growth Hub (the owner's own cookieless analytics) follows the same consent.
+// It receives the page path and the bare fact of an accepted application, never
+// form values or the reference. Events fired before t.js loads wait in a queue.
+const HUB_ORIGIN='https://hub.5.231.31.3.sslip.io',HUB_KEY='pk_4ef056f71f441e984a5e9060';
+let hubQueue=[];
+const hubTrack=name=>{try{if(window.hub)window.hub.track(name);else if(hubQueue)hubQueue.push(name)}catch(error){}};
+const initHub=()=>{if(window.hub||q('script[data-project]'))return;const s=document.createElement('script');s.async=true;s.src=`${HUB_ORIGIN}/t.js`;s.dataset.project=HUB_KEY;s.dataset.forms='off';s.onload=()=>{const waiting=hubQueue||[];hubQueue=null;waiting.forEach(hubTrack)};s.onerror=()=>{hubQueue=null};document.head.append(s)};
 const consent=localStorage.getItem(CONSENT_KEY);
+if(consent==='granted')initHub();
 if(consent==='granted'){updateConsent(true);initYandex()}
 else if(!consent){
   const banner=document.createElement('div');banner.className='cookie-banner';banner.setAttribute('role','dialog');banner.setAttribute('aria-label','Cookies');
@@ -115,7 +123,7 @@ else if(!consent){
     if(!choice)return;
     localStorage.setItem(CONSENT_KEY,choice==='accept'?'granted':'denied');
     updateConsent(choice==='accept');
-    if(choice==='accept'){initYandex();try{attribution=readAttribution(sessionStorage,location.pathname,new URLSearchParams(location.search),document.referrer)}catch(error){}}
+    if(choice==='accept'){initYandex();initHub();try{attribution=readAttribution(sessionStorage,location.pathname,new URLSearchParams(location.search),document.referrer)}catch(error){}}
     banner.remove();
   });
 }
@@ -219,7 +227,7 @@ if(clubForm){
     try{
       const response=await fetch(clubForm.action,{method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},body:JSON.stringify(payload)}),data=await response.json().catch(()=>({}));
       if(!response.ok){showErrors(data.errors);status.textContent=data.message||T.checkForm;status.classList.add('error');if(window.turnstile)turnstile.reset();return}
-      status.textContent=T.clubSuccess(data.reference);clubForm.reset();if(countryInput)countryInput.value=requestedCountry;if(window.turnstile)turnstile.reset();
+      status.textContent=T.clubSuccess(data.reference);hubTrack('form_submit');clubForm.reset();if(countryInput)countryInput.value=requestedCountry;if(window.turnstile)turnstile.reset();
     }catch(error){status.textContent=T.noConn;status.classList.add('error');if(window.turnstile)turnstile.reset()}
     finally{button.disabled=false;button.textContent=T.clubSubmit}
   });
@@ -246,7 +254,7 @@ document.addEventListener('click',event=>{const link=event.target.closest('a[hre
 addEventListener('pageshow',event=>{if(event.persisted&&window.turnstile&&q('.cf-turnstile'))turnstile.reset()});
 
 const reference=q('[data-application-reference]');
-if(reference){const value=successRef;if(/^EHA-\d{6}-[A-F0-9]{6}$/.test(value)){reference.textContent=value;try{const key=`eha-sent-${value}`;if(!localStorage.getItem(key)&&!sessionStorage.getItem(key)){sessionStorage.setItem(key,'1');try{localStorage.setItem(key,'1')}catch(error){}let context={from_calculator:sessionStorage.getItem('eha-from-calc')==='1'};try{context={...context,...JSON.parse(sessionStorage.getItem('eha-last-funnel')||'{}')}}catch(error){}track('application_sent',context);sessionStorage.removeItem('eha-last-funnel')}}catch(error){track('application_sent')}const link=q('[data-success-whatsapp]');if(link)link.addEventListener('click',event=>{event.preventDefault();window.open(`https://wa.me/375297957818?text=${encodeURIComponent(T.waGreeting(value))}`,'_blank','noopener')})}else reference.textContent=T.notFound}
+if(reference){const value=successRef;if(/^EHA-\d{6}-[A-F0-9]{6}$/.test(value)){reference.textContent=value;try{const key=`eha-sent-${value}`;if(!localStorage.getItem(key)&&!sessionStorage.getItem(key)){sessionStorage.setItem(key,'1');try{localStorage.setItem(key,'1')}catch(error){}let context={from_calculator:sessionStorage.getItem('eha-from-calc')==='1'};try{context={...context,...JSON.parse(sessionStorage.getItem('eha-last-funnel')||'{}')}}catch(error){}track('application_sent',context);hubTrack('form_submit');sessionStorage.removeItem('eha-last-funnel')}}catch(error){track('application_sent')}const link=q('[data-success-whatsapp]');if(link)link.addEventListener('click',event=>{event.preventDefault();window.open(`https://wa.me/375297957818?text=${encodeURIComponent(T.waGreeting(value))}`,'_blank','noopener')})}else reference.textContent=T.notFound}
 
 // Copy buttons for free templates (guides): copies the <pre> named in data-copy
 // and announces the result in its role=status element.

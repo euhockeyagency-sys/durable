@@ -42,3 +42,14 @@ test("declared social images are JPEG files of 1200x630 or covers", () => {
   }
   assert.deepEqual(bad, []);
 });
+
+test("Growth Hub tracker loads only after consent and gets no applicant data", async () => {
+  const js = fs.readFileSync(path.join(PUBLIC, "site.js"), "utf8");
+  const res = await request(app).get("/").set("Host", "eha.test").expect(200);
+  assert.doesNotMatch(res.text, /hub\.5\.231\.31\.3\.sslip\.io\/t\.js/);
+  assert.equal(js.match(/initHub\(\)/g).length, 2, "called for a stored and for a fresh consent");
+  for (const call of js.matchAll(/.{60}initHub\(\)/g)) assert.match(call[0], /'granted'|'accept'/);
+  assert.match(js, /dataset\.forms='off'/, "a rejected form must not count as an application");
+  for (const call of js.matchAll(/hubTrack\(([^)]*)\)/g)) assert.equal(call[1], "'form_submit'");
+  assert.match(res.headers["content-security-policy"], /connect-src [^;]*https:\/\/hub\.5\.231\.31\.3\.sslip\.io/);
+});
