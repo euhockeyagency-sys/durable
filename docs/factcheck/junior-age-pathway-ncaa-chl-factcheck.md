@@ -79,3 +79,12 @@ Supersedes the SEARCH line in section 6 for the facts below; used in the `#age-t
 - **DIRECT**, USHL Draft FAQ (ushl.com/sports/2022/8/15/ushldraft.aspx): 2026 Phase I = 16-year-old category (born 2010); Phase II = 17- to 20-year-old categories (born 2006–2009); affiliate players must be in the 18-year-old category or younger (born 2008–2010). No statement on international players.
 - **DIRECT**, NAHL Draft FAQ (nahl.com/play-in-the-nahl/draft/): players born 2006–2010 are eligible via USA Hockey junior rules; amateur players must be under 21 on 31 December 2026. No statement on international players.
 - Still **not found**: any USHL/NAHL/NTDP rule on non-US players. The page says so and tells families to confirm with the team.
+
+## 9. Page rewrite, checked 17 December 2026
+
+- **DIRECT**, USA Hockey Annual Guide 2026-27 (https://cdn4.sportngin.com/attachments/document/0043/7837/USA_Hockey_Annual_Guide_2026-2027.pdf), Section XI.C: junior age is at least 16 and no older than 20 on 31 December; the 15-year-old petition is for the designated Tier I league only (this corrects section 8, which also applied it to the NAHL). Non-U.S. citizens on the protected list: Tier I up to 6; Tier II through 30 June 2028 up to 8, of which 4 any nationality and 5th to 8th Canadian only (with an import goaltender 7: 4 + 3); Tier III up to 4, with an exemption for long-term USA Hockey youth members.
+- **DIRECT**, NAHL recruiting FAQ: up to four non-U.S. citizens on the protected list. Consistent with the guide for non-Canadians.
+- **DIRECT**, WHL FAQ (chl.ca/whl/prospects-central-faq-s/): play from the year of the 16th birthday to the year of the 20th; three 20-year-olds; three non-North American imports.
+- **DIRECT**, Hockey Canada by-laws 2026-27: B.1(i) Junior is 20 and younger on 31 December; E.19(c)(i) teams under Major Junior (except Junior Female) may not register Non-North American Imports; A.27 excludes Canadian citizens. E.19(b)(i) still prints two imports for Major Junior; the CHL's own 2025 and 2026 announcements and the WHL FAQ say three, and the page uses three.
+- **PRESS**: BCHL 2025/26, no cap on players from outside North America, at least 10 Canadians (BCHL Network via athletedom.com); no 2026/27 league rule found. QMJHL limit of three 20-year-olds (goldenstickhockey.com). Both are marked unofficial on the page.
+- **CALCULATED**: last junior season by birth year = birth year + 20, under the current 16 to 20 rule.
