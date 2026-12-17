@@ -106,3 +106,11 @@ EIHL (`uk-eihl`): 2026/27 roster limits (15 non-homegrown per 18+2 gameday roste
 - The survey shows that the low end of the EHA estimate (35,000) is too high for small clubs; on 17 December 2026 the owner approved the new EHA estimate for the ICEHL, EUR 15,000-150,000+. The survey averages were also confirmed on nachrichten.at (interview with the union chair, read in full).
 - **Import limit 2026/27**: Hockey-News.info, 29 June 2026 (read): at most ten imports on a game sheet. Pioneers Vorarlberg, 11 June 2026 (search extract, page could not be opened): the club will fill all ten import places in 2026/27. No league regulation seen; marked as press on the page.
 - **Search extract**: Hockey-News.info, November 2026: the league's agreement with the Austrian federation expires at the end of the season; KAC president proposes counting EU players as domestic.
+
+## League ranking on /european-leagues, checked 17 December 2026
+
+- **SECONDARY, read in full**: lonestartoleijonat.substack.com (October 2026): share of standings points won in inter-league Champions Hockey League games, 12 seasons 2014/15-2025/26. SHL 68, Liiga 58 (416 games), NL 57, Czechia 50, DEL 47, ICEHL 41, EIHL 27, Slovakia 22. Game counts for EIHL and Slovakia are small and not stated. The author's calculation, not an official CHL ranking.
+- **SECONDARY**: the 2026 player-scoring model (thibaudchatel.substack.com) orders the six leagues SHL, NL, Czechia, Liiga, DEL, ICEHL.
+- **SECONDARY, read in full**: eurohockeyclubs.com/attendance, regular season 2025/26 averages for first and second tiers. Russian and Belarusian leagues are left out of the page table; the KHL average is 7,870.
+- **DIRECT (search extract)**: ceskyhokej.cz, Maxa liga 2026/27 art. 1.3: at most 3 foreign nationals per game; clubs Vsetin and Litomerice confirm the cut from six and the three-season exemption. The English Maxa liga page still said six and was corrected.
+- Import limits for AlpsHL, IHL Serie A, Optibet, Liga Nacional and Asia League in the directory were copied from the verified EHA league or country pages.

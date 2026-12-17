@@ -9,8 +9,8 @@
    open: how realistic a spot is for an import — high|mid|low. */
 window.EHA_LEAGUES_SRC = {
   "updated": {
-    "ru": "25 октября 2026 — редакционная проверка, частичное подтверждение правил",
-    "en": "25 October 2026 — editorial review, partial rule verification"
+    "ru": "17 декабря 2026 года",
+    "en": "17 December 2026"
   },
   "windowNote": {
     "ru": "Сроки набора, трансфера и регистрации различаются; подтверждайте даты для команды и сезона.",
@@ -31,8 +31,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Top division, elite level"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -91,8 +91,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Third level, semi-pro"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -180,8 +180,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Sweden's top senior division."
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -209,8 +209,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Second senior division; employment and terms depend on the contract."
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -238,8 +238,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Third level, regional groups"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -268,8 +268,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Upper junior division, U20"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -300,8 +300,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Upper junior division, U18"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -331,8 +331,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Top division, one of Europe's strongest"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -360,15 +360,17 @@ window.EHA_LEAGUES_SRC = {
         "en": "Second division, professional"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "До 3 иностранцев на матч в 2026/27. Игрок, который провёл в чешских соревнованиях три сезона, иностранцем не считается.",
+        "en": "Up to 3 foreign players per game in 2026/27. A player with three seasons in Czech competitions does not count."
       },
       "review": {
-        "reviewedAt": "2026-10-25",
+        "reviewedAt": "2026-12-17",
         "season": "2026/27",
-        "scope": "Import wording screened; current quota not verified",
-        "status": "pending",
-        "sources": []
+        "scope": "Import rule as verified on the EHA league or country page",
+        "status": "partial",
+        "sources": [
+          "https://ceskyhokej.cz/competition/format/2"
+        ]
       }
     },
     {
@@ -385,8 +387,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Third level, regional groups"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -415,8 +417,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Top junior division, U20"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -445,8 +447,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Top junior division, U18"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -470,8 +472,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Top division"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -501,8 +503,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Second division"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -532,8 +534,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Top division, strong budgets"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -624,8 +626,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Top junior division, U20"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -654,8 +656,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Top junior division, U17"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -714,13 +716,13 @@ window.EHA_LEAGUES_SRC = {
         "en": "International league (Austria, Italy, Slovenia)"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "До 16 баллов на матч: взрослый легионер 4, U22 2, U20 1.",
+        "en": "Up to 16 points per game: a senior import counts 4, a U22 2 and a U20 1."
       },
       "review": {
-        "reviewedAt": "2026-10-25",
+        "reviewedAt": "2026-12-17",
         "season": "2026/27",
-        "scope": "Import wording screened; current quota not verified",
+        "scope": "Import rule as verified on the EHA league or country page",
         "status": "pending",
         "sources": []
       }
@@ -739,17 +741,17 @@ window.EHA_LEAGUES_SRC = {
       "tier": 1,
       "open": "high",
       "note": {
-        "ru": "Международная Alps Hockey League; участие клуба и национальный статус проверяются отдельно.",
-        "en": "Cross-border Alps Hockey League; verify club participation and domestic status separately."
+        "ru": "Международная лига со словенскими клубами",
+        "en": "Cross-border league with Slovenian clubs"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "До 16 баллов на матч: взрослый легионер 4, U22 2, U20 1.",
+        "en": "Up to 16 points per game: a senior import counts 4, a U22 2 and a U20 1."
       },
       "review": {
-        "reviewedAt": "2026-10-25",
+        "reviewedAt": "2026-12-17",
         "season": "2026/27",
-        "scope": "Import wording screened; current quota not verified",
+        "scope": "Import rule as verified on the EHA league or country page",
         "status": "pending",
         "sources": []
       }
@@ -830,8 +832,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Top division"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -865,8 +867,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Second division (formerly 1. divisjon)"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -894,8 +896,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Top division"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -923,8 +925,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Second division"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -983,8 +985,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Second division, strong level"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -1163,8 +1165,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Third level"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -1255,8 +1257,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Second level"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -1284,13 +1286,13 @@ window.EHA_LEAGUES_SRC = {
         "en": "Top division"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "До 4 игроков категории B, до 5, если четвёртый и пятый моложе 22 лет.",
+        "en": "Up to 4 Category B players, or 5 if the fourth and fifth are under 22."
       },
       "review": {
-        "reviewedAt": "2026-10-25",
+        "reviewedAt": "2026-12-17",
         "season": "2026/27",
-        "scope": "Import wording screened; current quota not verified",
+        "scope": "Import rule as verified on the EHA league or country page",
         "status": "pending",
         "sources": []
       }
@@ -1344,13 +1346,13 @@ window.EHA_LEAGUES_SRC = {
         "en": "Top division"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "До 7 иностранцев в заявке на матч.",
+        "en": "Up to 7 foreign players on a game roster."
       },
       "review": {
-        "reviewedAt": "2026-10-25",
+        "reviewedAt": "2026-12-17",
         "season": "2026/27",
-        "scope": "Import wording screened; current quota not verified",
+        "scope": "Import rule as verified on the EHA league or country page",
         "status": "pending",
         "sources": []
       }
@@ -1369,17 +1371,17 @@ window.EHA_LEAGUES_SRC = {
       "tier": 1,
       "open": "high",
       "note": {
-        "ru": "Маршрут через Optibet hokeja līga; участие конкретной команды проверяется по сезону.",
-        "en": "Optibet hokeja līga route; verify the specific team's participation for the season."
+        "ru": "Международная лига с литовскими клубами",
+        "en": "Cross-border league with Lithuanian clubs"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "До 7 иностранцев в заявке на матч.",
+        "en": "Up to 7 foreign players on a game roster."
       },
       "review": {
-        "reviewedAt": "2026-10-25",
+        "reviewedAt": "2026-12-17",
         "season": "2026/27",
-        "scope": "Import wording screened; current quota not verified",
+        "scope": "Import rule as verified on the EHA league or country page",
         "status": "pending",
         "sources": []
       }
@@ -1402,8 +1404,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Top senior division; current-season team count is not verified here."
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -1427,8 +1429,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Cross-border league; the public team page is labelled 2025/26, so its 2026/27 lineup is not verified here."
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -1458,17 +1460,17 @@ window.EHA_LEAGUES_SRC = {
       "tier": 1,
       "open": "mid",
       "note": {
-        "ru": "Высший взрослый дивизион; состав участников и условия сезона требуют проверки.",
-        "en": "Top senior division; check current participants and season conditions."
+        "ru": "Высший дивизион",
+        "en": "Top division"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "До 4 мест на матч для игроков, которые не могут играть за Испанию; такой вратарь занимает 2 места.",
+        "en": "Up to 4 places per game for players not eligible for Spain; such a goaltender takes 2."
       },
       "review": {
-        "reviewedAt": "2026-10-25",
+        "reviewedAt": "2026-12-17",
         "season": "2026/27",
-        "scope": "Import wording screened; current quota not verified",
+        "scope": "Import rule as verified on the EHA league or country page",
         "status": "pending",
         "sources": []
       }
@@ -1491,8 +1493,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Top division"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -1516,8 +1518,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Regional league with Slovenia and Croatia; a separate domestic championship also exists"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -1541,8 +1543,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Clubs play across two regional leagues and a domestic championship"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -1566,8 +1568,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Cross-border league; the public team page is labelled 2025/26, so its 2026/27 lineup is not verified here."
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -1601,8 +1603,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Top senior division; verify participants and funding conditions separately."
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -1626,17 +1628,17 @@ window.EHA_LEAGUES_SRC = {
       "tier": 1,
       "open": "low",
       "note": {
-        "ru": "Международная Asia League; число команд и импортных мест не подтверждено этой проверкой.",
-        "en": "Cross-border Asia League; this review does not verify team or import-slot counts."
+        "ru": "Международная лига Азии",
+        "en": "Cross-border Asian league"
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "До 3 иностранцев в команде.",
+        "en": "Up to 3 foreign players per team."
       },
       "review": {
-        "reviewedAt": "2026-10-25",
+        "reviewedAt": "2026-12-17",
         "season": "2026/27",
-        "scope": "Import wording screened; current quota not verified",
+        "scope": "Import rule as verified on the EHA league or country page",
         "status": "pending",
         "sources": []
       }
@@ -1691,8 +1693,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "College hockey; not a tier in a national professional league pyramid."
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -1721,8 +1723,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "USPHL junior league; confirm programme costs and terms in writing."
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
@@ -1750,8 +1752,8 @@ window.EHA_LEAGUES_SRC = {
         "en": "Professional league; the reference's level number is not a US pyramid ranking."
       },
       "imports": {
-        "ru": "Актуальный лимит и допуск не подтверждены этой проверкой; уточняйте регламент сезона и статус игрока.",
-        "en": "Current quota and eligibility were not verified in this review; check the season rules and player status."
+        "ru": "Действующий лимит уточните у клуба.",
+        "en": "Ask the club for the current limit."
       },
       "review": {
         "reviewedAt": "2026-10-25",
