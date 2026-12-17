@@ -77,3 +77,20 @@ Used in `#visa-work` of `guides/hockey-in-slovakia` and `ru/guides/hokkej-v-slov
 - **DIRECT**: LHF OHL regulations 2026/27: four rounds (32 games), top six to the playoffs, at most 7 foreign players, citizens of Latvia, Lithuania, Estonia and Ukraine not counted, 30-player roster fixed on 1 February 2027.
 - **PRESS**: nine teams, six based in Latvia (sportacentrs.com, 11 August 2026). Mogo/RSU champion three years in a row (LHF).
 - **PRESS, weak**: sportazinas.com, 16 September 2026, quoting journalist Janis Matulis: about 3,500 a month net for the very best players, currency unclear, about 2,000 to keep one; he had seen no contracts.
+
+## Spain, checked 17 December 2026
+
+- **DIRECT**: RFEDH annex 2026/27: 9 teams, 18 rounds (19 September 2026 - 6 February 2027), semifinals and final best of five (the guide wrongly said best of three), 4 non-selectable players, goaltender counts as two.
+- **SECONDARY**: playhockeyineurope.com, 2026: imports up to 10,000-15,000 EUR; upper range, tax not stated. No figure for local players. Champion 2025/26 Jaca (Wikipedia).
+- Not confirmed: home town of CH Tartalo, Liga Iberica line-up for 2026/27.
+
+## Sweden, checked 17 December 2026
+
+- **DIRECT**: SIF series rules 2026/27 and hockeyettan.se: Hockeyettan has 39 teams (19 North, 20 South), not 40; home and away, so 36 and 38 games. SHL and HockeyAllsvenskan 14 teams each.
+- **DIRECT, read through an extract**: the same document sets a maximum of non-home-grown players only for women's leagues (9, U19 3). No maximum for men's SHL, HockeyAllsvenskan or Hockeyettan. The separate competition rules (TB 2026/27) were not read in full.
+- **PRESS**: hokej.net, July 2026: SHL 40,000-70,000 (third and fourth line), 90,000-180,000 (regulars), 180,000-500,000 (leaders); HockeyAllsvenskan 80,000-200,000; Hockeyettan 10,000-25,000 EUR. The HockeyAllsvenskan range conflicts with 18,000-48,000 (playhockeyineurope.com) and with Swedish press (30,000-40,000 SEK a month), so both are shown. No Division 3 figure found.
+
+## Import limits and game restart, checked 17 December 2026
+
+- 25 leagues: rules carried over from `league-profiles-factcheck.md` and the country sections above. Czech Extraliga left out: the only report found is for 2025/26 (no overall limit, 5 non-EU).
+- **DIRECT**: IIHF rulebook 2026/27, rule 8: face-off after an injury stoppage. FIH Rules of Hockey 2026, rule 6.5: bully.
