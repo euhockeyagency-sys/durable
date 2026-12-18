@@ -44,3 +44,10 @@ test("visa and transfer guides keep links to official bodies", async () => {
     assert.ok(new RegExp(`href="https://[^"]*${host.replace(".", "\\.")}`).test(text), `${url}: ${host}`);
   }
 });
+
+test("lists that scripts fill in survive the filter (level calculator result)", async () => {
+  for (const url of ["/level-calculator", "/ru/kalkulyator-urovnya", "/leagues/austria-ice-hockey-league"]) {
+    const { text } = await request(app).get(url).set("Host", "127.0.0.1");
+    for (const id of ["calc-result", "calc-summary", "calc-leagues", "calc-tips"]) assert.match(text, new RegExp(`id="${id}"`), `${url} ${id}`);
+  }
+});

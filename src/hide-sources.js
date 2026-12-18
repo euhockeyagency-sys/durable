@@ -100,6 +100,9 @@ function hideSources(html, logicalPath = "") {
   const root = parse(html.slice(a, b + 7));
   if (!root) return html;
   const keep = AUTHORITY_PAGES.test(logicalPath);
+  // Lists that are empty in the template are filled by scripts (the calculator
+  // tips, for example), so they must stay.
+  const scripted = new Set(elements(root).filter((e) => (e.tag === "ul" || e.tag === "ol") && !elements(e, "li").length));
 
   // 1. Table columns that hold only the source.
   for (const table of elements(root, "table")) {
@@ -166,7 +169,7 @@ function hideSources(html, logicalPath = "") {
   }
 
   // 4. Empty lists, then blocks and disclosures left without content.
-  for (const list of elements(root).filter((e) => e.tag === "ul" || e.tag === "ol").reverse()) if (!elements(list, "li").length) remove(list);
+  for (const list of elements(root).filter((e) => e.tag === "ul" || e.tag === "ol").reverse()) if (!scripted.has(list) && !elements(list, "li").length) remove(list);
   for (const box of elements(root).filter((e) => ["details", "section", "div", "aside"].includes(e.tag)).reverse()) {
     const heads = box.kids.filter((k) => /^(h[2-4]|summary)$/.test(k.tag || ""));
     if (heads.length !== 1 || !SOURCE_WORD.test(textOf(heads[0]))) continue;
