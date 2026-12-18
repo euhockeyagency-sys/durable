@@ -103,3 +103,11 @@ Used in `#visa-work` of `guides/hockey-in-slovakia` and `ru/guides/hokkej-v-slov
 - **PRESS**: hockeymagasinet.dk, 30 November 2026: Metal Ligaen additions, five until 31 December, two in January, one from 1 February; goaltenders excluded.
 - **USUAL DATE ONLY**: Slovakia 15 February (SZLH notice for 2024/25); ICE Hockey League 15 February from abroad, 30 December inside the league (laola1.at, February 2026). Marked on the page as usual dates.
 - Not found: Czech Extraliga, DEL, Oberliga, Erste Liga, Norway, Spain, Netherlands.
+
+## Европа после колледжа (18 декабря 2026)
+
+- Страницы: `/guides/pro-hockey-in-europe-after-college`, `/ru/guides/igrat-v-evrope-posle-ncaa-i-kolledzha`.
+- Подсчёт EHA по списку College Hockey Inc «Pro Signings, 2025-26» (только NCAA Division I): https://www.collegehockeyinc.com/pro-signings-2025-26/, открыт 18.12.2026. Всего 286 строк: ECHL 132, NHL 59, AHL 53, Европа 39 (ещё Китай 1, Япония 1, одна строка без лиги). Европа: Швеция 8 (Kumlin, Rögle BK помечен «Europe»), Франция 7, Великобритания 5, Словакия 4, Германия 3, Финляндия 3, Швейцария 3, Италия 2, Чехия 2, Австрия 1, Латвия 1. Месяцы по Европе: апрель 5, май 15, июнь 14, июль 4, август 1. ECHL: март 86 из 132. Гражданство в списке не указано.
+- Агенты: NCAA Division III Manual 2025-26 (страницы от 24.05.2026), 12.3.1, 12.3.1.1: https://web3.ncaa.org/lsdbi/reports/getReport/90011. Для Division I, ACHA и U SPORTS правила не проверяли, на странице отправляем в compliance office.
+- Уровни лиг по колледжам: ориентир EHA с `/level-calculator`; строка ACHA — новая оценка, подтвердить у владельца.
+- Германия, 50 700 €: см. гид по рабочей визе.
