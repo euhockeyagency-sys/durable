@@ -54,6 +54,7 @@ const GUIDES = [
   { en: "how-to-choose-a-hockey-academy", ru: "kak-vybrat-hokkejnuyu-akademiyu", cat: "parents", title: { en: "How to choose a hockey academy", ru: "Как выбрать хоккейную академию" } },
   { en: "hockey-academies-in-europe-cost-and-admission", ru: "hokkejnye-akademii-evropy-stoimost-i-postuplenie", cat: "parents", title: { en: "Hockey academies in Europe: cost, conditions and admission", ru: "Хоккейные академии в Европе: стоимость, условия и поступление" } },
   { en: "after-mhl-and-nmhl-to-europe-options-for-russian-and-belarusian-players", ru: "posle-mhl-i-nmhl-v-evropu-varianty-dlya-igrokov-iz-rossii-i-belarusi", cat: "process", title: { en: "After the MHL and NMHL: European options for Russian and Belarusian players", ru: "После МХЛ и НМХЛ в Европу: варианты для игроков из России и Беларуси" } },
+  { en: "find-a-hockey-club-mid-season", ru: "najti-hokkejnyj-klub-v-seredine-sezona", cat: "process", title: { en: "Find a hockey club mid-season", ru: "Найти клуб в середине сезона" } },
   { en: "transfer-calendar-2026-27", ru: "kalendar-transfernyh-okon-2026-27", cat: "documents", title: { en: "Transfer calendar 2026/27", ru: "Календарь трансферных окон 2026/27" } },
   { en: "hockeyettan-vs-mestis", ru: "hockeyettan-ili-mestis", cat: "comparisons", title: { en: "HockeyEttan vs Mestis", ru: "HockeyEttan или Mestis" } },
   { en: "tauron-hokej-liga-vs-ligue-magnus", ru: "tauron-hokej-liga-ili-ligue-magnus", cat: "comparisons", title: { en: "TAURON Hokej Liga (PHL) vs Ligue Magnus", ru: "TAURON Hokej Liga (PHL) или Ligue Magnus" } },

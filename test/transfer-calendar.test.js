@@ -29,7 +29,7 @@ test("coverage: every country of the league directory is in the calendar", () =>
   for (const c of directory) assert.ok(calendar.has(c), c);
   assert.equal(directory.size, 28);
   const confirmed = new Set(cal.ROWS.filter((r) => r.status === "confirmed" && r.country.en !== "All countries").map((r) => r.country.en));
-  assert.equal(confirmed.size, 10);
+  assert.equal(confirmed.size, 11);
 });
 
 test("every row names season, type, league or age, status, check date; confirmed rows name an official source", () => {
@@ -49,13 +49,13 @@ test("every row names season, type, league or age, status, check date; confirmed
 test("open now: only confirmed windows with a confirmed start and end", () => {
   const today = "2026-11-19";
   const open = cal.ROWS.filter((r) => (cal.windowState(r, today) || {}).state === "open").map((r) => `${r.country.en}|${r.league}`);
-  assert.deepEqual(open.sort(), ["All countries|IIHF", "Czechia|ČSLH (outside Extraliga and 1. liga)", "Sweden|SIF (all competitions)", "Switzerland|SIHF (all competitions)"].sort());
+  assert.deepEqual(open.sort(), ["All countries|IIHF", "Czechia|ČSLH (outside Extraliga and 1. liga)", "Sweden|SIF (all competitions)", "Switzerland|SIHF (all competitions)", "United Kingdom|EIHL", "United Kingdom|England and Scotland leagues (NIHL and others)"].sort());
   // a future deadline without a confirmed start is never "open"
   assert.equal(cal.windowState(find("Germany", "DEL2"), today).state, "ahead");
   assert.equal(cal.windowState(find("Austria", "Alps Hockey League"), today).state, "ahead");
   // an unconfirmed date (Polish 1 Liga, year unclear) never opens anything
   assert.equal(cal.windowState(find("Poland", "1 Liga"), today), null);
-  assert.equal(filter({ open: "1" }).length, 4);
+  assert.equal(filter({ open: "1" }).length, 6);
 });
 
 test("closing boundary and the year change at 31 December", () => {
@@ -89,7 +89,7 @@ test("January and February deadlines, combinations and the empty result", () => 
   assert.ok(!jan.includes("del2"));
   const feb = filter({ month: "2" }).map((r) => r.league);
   for (const l of ["iihf", "del2", "tauron-hokej-liga", "national-league"]) assert.ok(feb.includes(l), l);
-  assert.ok(!feb.includes("eihl"), "last season's UK dates are not treated as 2026/27 deadlines");
+  assert.ok(feb.includes("eihl"), "the 2026/27 UK policy confirms 15 February for the EIHL");
   assert.equal(filter({ country: "finland", month: "1" }).filter((r) => r.country !== "all-countries").length, 0);
   assert.equal(filter({ country: "finland", month: "1" }).length, 0);
   const deFeb = filter({ country: "germany", month: "2" }).map((r) => r.league);

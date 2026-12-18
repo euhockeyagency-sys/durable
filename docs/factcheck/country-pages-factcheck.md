@@ -94,3 +94,12 @@ Used in `#visa-work` of `guides/hockey-in-slovakia` and `ru/guides/hokkej-v-slov
 
 - 25 leagues: rules carried over from `league-profiles-factcheck.md` and the country sections above. Czech Extraliga left out: the only report found is for 2025/26 (no overall limit, 5 non-EU).
 - **DIRECT**: IIHF rulebook 2026/27, rule 8: face-off after an injury stoppage. FIH Rules of Hockey 2026, rule 6.5: bully.
+
+## Mid-season deadlines, checked 18 December 2026
+
+- Carried over from `src/transfer-calendar.js` and `league-profiles-factcheck.md` (official documents): IIHF 15 February (18+), AlpsHL, France, Italian Hockey League, Sweden, DEL2, THL, 1 Liga (year misprint), Swiss NL. Latvia OHL roster lock 1 February: LHF regulations. Maxa liga main list 31 January: technical standard 2026/27.
+- **DIRECT**: Ice Hockey UK ITC policy 2026/27: EIHL 1 August - 15 February, 23:59 CET; other leagues until 31 January; the releasing federation has seven days. The NIHL 1/2 rules of competition print 14 February for ITCs; the earlier date is used.
+- **DIRECT (search extract)**: Finnish competition rules 2026: men's skaters may move until 15 February.
+- **PRESS**: hockeymagasinet.dk, 30 November 2026: Metal Ligaen additions, five until 31 December, two in January, one from 1 February; goaltenders excluded.
+- **USUAL DATE ONLY**: Slovakia 15 February (SZLH notice for 2024/25); ICE Hockey League 15 February from abroad, 30 December inside the league (laola1.at, February 2026). Marked on the page as usual dates.
+- Not found: Czech Extraliga, DEL, Oberliga, Erste Liga, Norway, Spain, Netherlands.

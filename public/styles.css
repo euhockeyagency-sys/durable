@@ -1226,5 +1226,14 @@ h2{font-size:clamp(34px,10vw,48px)}
   #profile-form .applicant-options label{padding:11px 10px;gap:8px;overflow-wrap:anywhere}
   #form-status:empty{min-height:0;margin:0;padding:0}
   .page-hero:has(.profile-actions){padding:24px 0 40px}
+  .article-hero:has(.profile-actions){padding-top:24px}
   .page-hero:has(.profile-actions) h1{font-size:40px;line-height:1.05}
 }
+
+/* Season notice: leagues that still accept players (src/midseason.js). */
+.midseason-note{border-left:3px solid var(--accent);background:rgba(var(--accent-rgb),.08);padding:14px 18px;margin-top:0;margin-bottom:28px}
+.midseason-note p{margin:0;font-size:15px;line-height:1.5;color:var(--text-2)}
+.midseason-note strong{color:var(--text)}
+.midseason-note a{white-space:nowrap;color:var(--accent-text)}
+.hero+.midseason-note{margin-top:28px}
+.midseason-note+.proof{margin-top:0}

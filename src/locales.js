@@ -126,6 +126,7 @@ const PAGES = [
   { ru: "/guides/hokkejnye-akademii-evropy-stoimost-i-postuplenie", en: "/guides/hockey-academies-in-europe-cost-and-admission" },
   { ru: "/guides/posle-mhl-i-nmhl-v-evropu-varianty-dlya-igrokov-iz-rossii-i-belarusi", en: "/guides/after-mhl-and-nmhl-to-europe-options-for-russian-and-belarusian-players" },
   { ru: "/guides/kalendar-transfernyh-okon-2026-27", en: "/guides/transfer-calendar-2026-27" },
+  { ru: "/guides/najti-hokkejnyj-klub-v-seredine-sezona", en: "/guides/find-a-hockey-club-mid-season" },
   { ru: "/guides/hockeyettan-ili-mestis", en: "/guides/hockeyettan-vs-mestis" },
   { ru: "/guides/tauron-hokej-liga-ili-ligue-magnus", en: "/guides/tauron-hokej-liga-vs-ligue-magnus" },
   { ru: "/guides/alps-hockey-league-ili-oberliga", en: "/guides/alps-hockey-league-vs-oberliga" },

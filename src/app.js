@@ -18,6 +18,7 @@ const { applyArticleBlocks } = require("./article-blocks");
 const { hideSources } = require("./hide-sources");
 const { createSchemaState } = require("./intake/schema-state");
 const { guideIndex, relatedGuides } = require("./guide-index");
+const { applyMidseason } = require("./midseason");
 const { leaguesItemList } = require("./league-list");
 const { createAdminAuth } = require("./admin-auth");
 const { MARKER: CLUB_NEEDS_MARKER, renderClubNeeds, clubNeedsLocaleFor } = require("./club-needs");
@@ -1062,6 +1063,7 @@ function renderBody(data, extension, config, context) {
   // rule summaries on country guides, all from one record per league.
   if (extension === ".html" && (html.includes("<!-- LEAGUE_") || html.includes("<!-- IMPORT_RULES_TABLE -->"))) html = applyLeagueProfiles(html, logicalPath, locale);
   if (extension === ".html" && (html.includes("<!-- LEAGUE_COMPARE:") || html.includes("<!-- LEAGUE_DEADLINES:") || html.includes("<!-- TRANSFER_CALENDAR -->") || html.includes("<!-- EHA_BYLINE -->"))) html = applyArticleBlocks(html, logicalPath, locale);
+  if (extension === ".html") html = applyMidseason(html, logicalPath, locale, typeof now === "function" ? now() : new Date());
   if (extension === ".html" && urlPrefix) {
     html = prefixInternalLinks(html, urlPrefix);
   }
