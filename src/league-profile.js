@@ -196,10 +196,10 @@ function calculatorBlock(profile, locale) {
     `<div class="calc-result" id="calc-result" hidden role="status" aria-live="polite">` +
     `<p class="kicker">${en ? "Your estimate" : "Ваша оценка"}</p><h3 class="calc-band" id="calc-band" tabindex="-1"></h3>` +
     `<div class="calc-league-fit" id="calc-league-fit"></div>` +
-    `<p class="calc-guide" id="calc-guide"></p><p class="calc-summary" id="calc-summary"></p>` +
-    `<div class="calc-next" id="calc-next"><p class="kicker">${en ? "Next step" : "Следующий шаг"}</p><p>${en ? "Leave your Elite Prospects link. EHA will review your profile and pick 1–3 suitable clubs. Your personal list is prepared after we review the application." : "Оставьте ссылку на Elite Prospects. EHA рассмотрит ваш профиль и подберёт 1–3 подходящих клуба. Персональный список готовится после рассмотрения заявки."}</p>` +
+    `<p class="calc-guide" id="calc-guide"></p>` +
+    `<div class="calc-next" id="calc-next"><p class="kicker">${en ? "Next step" : "Следующий шаг"}</p><p>${en ? "EHA will review your profile and pick 1–3 suitable clubs. Your personal list is prepared after we review the application." : "EHA рассмотрит ваш профиль и подберёт 1–3 подходящих клуба. Персональный список готовится после рассмотрения заявки."}</p>` +
     `<a class="btn primary" id="calc-cta" href="/contact">${en ? "Submit Your Profile" : "Отправить профиль агенту"}</a> <a class="text-link" href="${WHATSAPP_URL}" target="_blank" rel="noopener">${s.whatsapp}</a>` +
-    `<p class="calc-next-note">${en ? "No Elite Prospects profile? Use the same button: the form works without it, add your stats and video instead." : "Нет профиля на Elite Prospects? Нажмите ту же кнопку: форма работает и без него, вместо ссылки укажите статистику и видео."}</p></div>` +
+    `<p class="calc-next-note">${en ? "No Elite Prospects profile? Use the same button: the form works without it, add your stats and video instead." : "Нет профиля на Elite Prospects? Нажмите ту же кнопку: форма работает и без него, вместо ссылки укажите статистику и видео."}</p></div><p class="calc-summary" id="calc-summary"></p>` +
     `<h4 class="calc-subtitle">${en ? "Leagues to research for your profile" : "Лиги для изучения по вашему профилю"}</h4><div class="calc-leagues" id="calc-leagues"></div>` +
     `<div hidden><h4 class="calc-subtitle">${en ? "Country guides" : "Гиды по странам"}</h4><p class="calc-countries" id="calc-countries"></p></div>` +
     `<h4 class="calc-subtitle">${en ? "What to strengthen in your profile" : "Что усилить в профиле"}</h4><ul class="ticks" id="calc-tips"></ul>` +

@@ -453,7 +453,7 @@
         guideEl = document.createElement("p");
         guideEl.id = "calc-guide";
         guideEl.className = "calc-guide";
-        bandEl.parentNode.insertBefore(guideEl, document.getElementById("calc-summary"));
+        bandEl.parentNode.insertBefore(guideEl, document.getElementById("calc-next") || document.getElementById("calc-summary"));
       }
       var guide = guideFor(r, input, lang);
       guideEl.innerHTML = renderGuide(guide, lang);
@@ -462,8 +462,8 @@
         recoEl = document.createElement("div");
         recoEl.id = "calc-reco";
         recoEl.className = "calc-reco";
-        var nextEl = document.getElementById("calc-next");
-        if (nextEl) nextEl.parentNode.insertBefore(recoEl, nextEl); else resultEl.appendChild(recoEl);
+        var sumEl = document.getElementById("calc-summary");
+        sumEl.parentNode.insertBefore(recoEl, sumEl.nextSibling);
       }
       var reco = recommendGuides(r, lang);
       recoEl.innerHTML = renderRecommendations(reco, lang) + renderReadNext(readNext(r, input, lang), lang);
