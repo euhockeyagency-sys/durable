@@ -1197,6 +1197,10 @@ h2{font-size:clamp(34px,10vw,48px)}
 
 /* Two-column table: stays a table on phones instead of turning into cards */
 .league-table--pair td:last-child,.league-table--pair th:last-child{text-align:right;white-space:nowrap}
+.league-table--text td:last-child,.league-table--text th:last-child{text-align:left;white-space:normal}
+.league-table--text td{vertical-align:top}
+.league-table--text td a{color:var(--ice,#8ac9ff);text-decoration:underline;text-underline-offset:3px}
+#level+section{margin-top:56px}
 .league-table--pair small{display:block;color:var(--muted);font-size:12px;line-height:1.45}
 .league-wrap:has(.league-table--pair)+p{margin-top:20px}
 .league-wrap:has(.league-table--pair)+h3{margin:32px 0 10px}
