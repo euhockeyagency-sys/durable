@@ -61,7 +61,7 @@ function createApplicationHandler({ config, services, now = () => new Date(), ra
     const files = Array.isArray(req.files) ? req.files : ((req.files || {}).files || []);
     const photo = Array.isArray(req.files) ? null : (((req.files || {}).photo || [])[0] || null);
     // The photo counts towards the same limits (3 files, 10 MiB in total).
-    const validation = validateApplication(req.body || {}, photo ? [...files, photo] : files, now(), Boolean(config.turnstileConfigured), locale, { measurementsRequired: true }); // owner decision 18.11.2026: always required
+    const validation = validateApplication(req.body || {}, photo ? [...files, photo] : files, now(), Boolean(config.turnstileConfigured), locale, { measurementsRequired: false }); // owner decision 18.12.2026: optional; a value that is given is still range-checked
     const plan = validation.value.source.season_plan;
     const profileInput = plan ? { ...req.body, currentLeague: plan.league, budget: plan.budget, citizenship: validation.value.citizenship, videoType: req.body?.seasonPlanVideo || req.body?.videoType } : req.body;
     const extras = parseProfileExtras(profileInput || {}, { birthYear: validation.value.birthYear, position: validation.value.position, locale });

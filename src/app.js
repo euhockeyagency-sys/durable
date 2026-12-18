@@ -984,12 +984,12 @@ function servePublic(req, res, config, now, schemaState) {
 // Applies template tokens and, for HTML, injects social tags + analytics.
 // `context` carries the resolved locale and the language-neutral logical path.
 const MEASUREMENTS_BLOCK = /<!-- MEASUREMENTS:START -->([\s\S]*?)<!-- MEASUREMENTS:END -->/;
-function applyMeasurements(html, required) {
+function applyMeasurements(html, required, inMain = required) {
   html = html.replaceAll("{{MEASUREMENTS}}", required ? "required" : "optional");
   const match = html.match(MEASUREMENTS_BLOCK);
   if (!match) return html.replace("<!-- MEASUREMENTS_SLOT -->", "");
-  if (!required) return html.replace("<!-- MEASUREMENTS_SLOT -->", "").replace(MEASUREMENTS_BLOCK, "$1");
-  const block = match[1].replace(/<(input|select)\b([^>]*name="(?:heightCm|weightKg|stickHand)"[^>]*)>/g, "<$1$2 required>");
+  if (!inMain) return html.replace("<!-- MEASUREMENTS_SLOT -->", "").replace(MEASUREMENTS_BLOCK, "$1");
+  const block = !required ? match[1] : match[1].replace(/<(input|select)\b([^>]*name="(?:heightCm|weightKg|stickHand)"[^>]*)>/g, "<$1$2 required>");
   return html.replace(MEASUREMENTS_BLOCK, "").replace("<!-- MEASUREMENTS_SLOT -->", block);
 }
 
@@ -1052,7 +1052,7 @@ function renderBody(data, extension, config, context) {
   // {{DEADLINE:<id>:<part>}} renders a shared deadline (src/deadlines.js) as a date in the page language.
   if (extension === ".html" && html.includes("{{DEADLINE:")) html = html.replace(/\{\{DEADLINE:([a-z0-9-]+):([a-z]+)\}\}/g, (_m, id, part) => deadline(id, part, locale, { time: false }));
   if (extension === ".html" && html.includes("{{ATTRIBUTION_LABELS}}")) html = html.replace("{{ATTRIBUTION_LABELS}}", JSON.stringify(labelsFor(locale)).replace(/</g, "\\u003c"));
-  if (extension === ".html" && html.includes("{{MEASUREMENTS}}")) html = applyMeasurements(html, true); // owner decision 18.11.2026: height, weight and stick hand stay required in the main form
+  if (extension === ".html" && html.includes("{{MEASUREMENTS}}")) html = applyMeasurements(html, false, Boolean(context.seasonPlan)); // owner decision 18.12.2026: height, weight and stick hand are optional, in the details block (the season plan has none, so there they stay in the main form)
   // The pilot has no additional-details section. Move any required measurements
   // to the main form first, then remove the optional block from the response.
   if (extension === ".html" && context.seasonPlan) {
